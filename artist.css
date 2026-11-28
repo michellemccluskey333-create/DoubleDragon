@@ -148,8 +148,10 @@ a {
 .artist-gallery img {
   width: 100%;
   aspect-ratio: 1 / 1.15;
-  object-fit: cover;
-  border: 1px solid rgba(232, 222, 206, 0.12);
+  object-fit: contain;
+  object-position: center;
+  background: #000;
+  border: 1px solid var(--line);
 }
 .artist-style {
   margin: 16px 0 34px;
