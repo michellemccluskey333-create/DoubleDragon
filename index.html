@@ -1036,7 +1036,9 @@ body.logo-settling:not(.scrolled) .site-logo {
   aspect-ratio: 4 / 5;
   object-fit: contain;
   background: #000;
+  transform: translateY(25px);
   transition: filter .25s ease;
+   
 }
 
 .extras-card:hover img {
@@ -1467,7 +1469,7 @@ body.logo-settling:not(.scrolled) .site-logo {
     <article class="extras-card">
 
       <a href="events.html">
-        <img src="Images/events/Golden Winged Beast Announcements.png"
+        <img src="Images/events/events-cover.jpeg"
              alt="Double Dragon Tattoo events"
              loading="lazy">
       </a>
@@ -1492,7 +1494,7 @@ body.logo-settling:not(.scrolled) .site-logo {
     <article class="extras-card">
 
       <a href="shop.html">
-        <img src="Images/shop/Red Winged Tiger Emblem Logo.png"
+        <img src="Images/shop/shop-cover.jpeg"
              alt="Double Dragon Tattoo merchandise"
              loading="lazy">
       </a>
@@ -1815,92 +1817,95 @@ if (aboutSlides.length > 1) {
 /* ========================================
    ARTISTS CAROUSEL
 ======================================== */
+/* ========================================
+   INFINITE ARTISTS CAROUSEL
+======================================== */
+
 const artistTrack = document.querySelector(".artist-track");
 const artistNext = document.querySelector(".artist-next");
 const artistPrev = document.querySelector(".artist-prev");
+const artistWindow = document.querySelector(".artist-window");
 
+if (artistTrack && artistTrack.children.length > 1) {
 
-const artistCards = document.querySelectorAll(
-  ".artist-track .artist-card"
-);
+  let artistMoving = false;
 
+  function getArtistStep() {
+    const card = artistTrack.firstElementChild;
+    const gap = parseFloat(
+      getComputedStyle(artistTrack).columnGap
+    ) || 0;
 
-let artistIndex = 0;
-const artistsPerView = 4;
-
-
-function updateArtistCarousel() {
-
-
-  if (!artistTrack || !artistCards.length) {
-    return;
+    return card.getBoundingClientRect().width + gap;
   }
 
+  function nextArtist() {
+    if (artistMoving || window.innerWidth <= 760) return;
 
-  const cardWidth = artistCards[0].offsetWidth + 24;
+    artistMoving = true;
 
+    artistTrack.style.transition = "transform .65s ease";
+    artistTrack.style.transform =
+      `translateX(-${getArtistStep()}px)`;
 
-  artistTrack.style.transform =
-    `translateX(-${artistIndex * cardWidth}px)`;
+    setTimeout(() => {
+      artistTrack.style.transition = "none";
 
-
-}
-
-
-if (artistNext) {
-
-
-  artistNext.addEventListener("click", () => {
-
-
-    artistIndex += artistsPerView;
-
-
-    if (artistIndex >= artistCards.length) {
-      artistIndex = 0;
-    }
-
-
-    updateArtistCarousel();
-
-
-  });
-
-
-}
-
-
-if (artistPrev) {
-
-
-  artistPrev.addEventListener("click", () => {
-
-
-    artistIndex -= artistsPerView;
-
-
-    if (artistIndex < 0) {
-      artistIndex = Math.max(
-        artistCards.length - artistsPerView,
-        0
+      artistTrack.appendChild(
+        artistTrack.firstElementChild
       );
+
+      artistTrack.style.transform = "translateX(0)";
+      artistMoving = false;
+    }, 650);
+  }
+
+  function prevArtist() {
+    if (artistMoving || window.innerWidth <= 760) return;
+
+    artistMoving = true;
+
+    artistTrack.style.transition = "none";
+
+    artistTrack.prepend(
+      artistTrack.lastElementChild
+    );
+
+    artistTrack.style.transform =
+      `translateX(-${getArtistStep()}px)`;
+
+    void artistTrack.offsetWidth;
+
+    artistTrack.style.transition = "transform .65s ease";
+    artistTrack.style.transform = "translateX(0)";
+
+    setTimeout(() => {
+      artistMoving = false;
+    }, 650);
+  }
+
+  if (artistNext) {
+    artistNext.addEventListener("click", nextArtist);
+  }
+
+  if (artistPrev) {
+    artistPrev.addEventListener("click", prevArtist);
+  }
+
+  // Automatically cycle through artists
+  setInterval(() => {
+    if (
+      window.innerWidth > 760 &&
+      !artistWindow?.matches(":hover, :focus-within") &&
+      !window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) {
+      nextArtist();
     }
-
-
-    updateArtistCarousel();
-
-
-  });
-
+  }, 3000);
 
 }
-
-
-// Recalculate carousel positioning on resize.
-window.addEventListener("resize", updateArtistCarousel);
-
-
-
 
 /* ========================================
    SCROLL RESTORATION
