@@ -1820,87 +1820,72 @@ if (aboutSlides.length > 1) {
 const artistTrack = document.querySelector(".artist-track");
 const artistNext = document.querySelector(".artist-next");
 const artistPrev = document.querySelector(".artist-prev");
-
-
-const artistCards = document.querySelectorAll(
-  ".artist-track .artist-card"
-);
-
+const artistWindow = document.querySelector(".artist-window");
+const artistCards = document.querySelectorAll(".artist-track .artist-card");
 
 let artistIndex = 0;
 const artistsPerView = 4;
 
-
 function updateArtistCarousel() {
+  if (!artistTrack || !artistCards.length) return;
 
-
-  if (!artistTrack || !artistCards.length) {
+  if (window.innerWidth <= 760) {
+    artistTrack.style.transform = "none";
     return;
   }
 
-
-  const cardWidth = artistCards[0].offsetWidth + 24;
-
+ const gap = parseFloat(getComputedStyle(artistTrack).columnGap) || 0;
+ const cardWidth = artistCards[0].offsetWidth + gap;
 
   artistTrack.style.transform =
     `translateX(-${artistIndex * cardWidth}px)`;
-
-
 }
 
+function nextArtist() {
+  const maxIndex = Math.max(
+    artistCards.length - artistsPerView, 0
+  );
+
+  artistIndex = artistIndex >= maxIndex
+    ? 0
+    : artistIndex + 1;
+
+  updateArtistCarousel();
+}
+
+function prevArtist() {
+  const maxIndex = Math.max(
+    artistCards.length - artistsPerView, 0
+  );
+
+  artistIndex = artistIndex <= 0
+    ? maxIndex
+    : artistIndex - 1;
+
+  updateArtistCarousel();
+}
 
 if (artistNext) {
-
-
-  artistNext.addEventListener("click", () => {
-
-
-    artistIndex += artistsPerView;
-
-
-    if (artistIndex >= artistCards.length) {
-      artistIndex = 0;
-    }
-
-
-    updateArtistCarousel();
-
-
-  });
-
-
+  artistNext.addEventListener("click", nextArtist);
 }
-
 
 if (artistPrev) {
-
-
-  artistPrev.addEventListener("click", () => {
-
-
-    artistIndex -= artistsPerView;
-
-
-    if (artistIndex < 0) {
-      artistIndex = Math.max(
-        artistCards.length - artistsPerView,
-        0
-      );
-    }
-
-
-    updateArtistCarousel();
-
-
-  });
-
-
+  artistPrev.addEventListener("click", prevArtist);
 }
 
+// Automatically rotate every 4 seconds
+setInterval(() => {
+  if (
+    window.innerWidth > 760 &&
+    artistWindow &&
+    !artistWindow.matches(":hover, :focus-within") &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    nextArtist();
+  }
+}, 4000);
 
-// Recalculate carousel positioning on resize.
 window.addEventListener("resize", updateArtistCarousel);
-
 
 
 
