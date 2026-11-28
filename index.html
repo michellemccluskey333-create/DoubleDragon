@@ -1817,77 +1817,95 @@ if (aboutSlides.length > 1) {
 /* ========================================
    ARTISTS CAROUSEL
 ======================================== */
+/* ========================================
+   INFINITE ARTISTS CAROUSEL
+======================================== */
+
 const artistTrack = document.querySelector(".artist-track");
 const artistNext = document.querySelector(".artist-next");
 const artistPrev = document.querySelector(".artist-prev");
 const artistWindow = document.querySelector(".artist-window");
-const artistCards = document.querySelectorAll(".artist-track .artist-card");
 
-let artistIndex = 0;
-const artistsPerView = 4;
+if (artistTrack && artistTrack.children.length > 1) {
 
-function updateArtistCarousel() {
-  if (!artistTrack || !artistCards.length) return;
+  let artistMoving = false;
 
-  if (window.innerWidth <= 760) {
-    artistTrack.style.transform = "none";
-    return;
+  function getArtistStep() {
+    const card = artistTrack.firstElementChild;
+    const gap = parseFloat(
+      getComputedStyle(artistTrack).columnGap
+    ) || 0;
+
+    return card.getBoundingClientRect().width + gap;
   }
 
- const gap = parseFloat(getComputedStyle(artistTrack).columnGap) || 0;
- const cardWidth = artistCards[0].offsetWidth + gap;
+  function nextArtist() {
+    if (artistMoving || window.innerWidth <= 760) return;
 
-  artistTrack.style.transform =
-    `translateX(-${artistIndex * cardWidth}px)`;
-}
+    artistMoving = true;
 
-function nextArtist() {
-  const maxIndex = Math.max(
-    artistCards.length - artistsPerView, 0
-  );
+    artistTrack.style.transition = "transform .65s ease";
+    artistTrack.style.transform =
+      `translateX(-${getArtistStep()}px)`;
 
-  artistIndex = artistIndex >= maxIndex
-    ? 0
-    : artistIndex + 1;
+    setTimeout(() => {
+      artistTrack.style.transition = "none";
 
-  updateArtistCarousel();
-}
+      artistTrack.appendChild(
+        artistTrack.firstElementChild
+      );
 
-function prevArtist() {
-  const maxIndex = Math.max(
-    artistCards.length - artistsPerView, 0
-  );
-
-  artistIndex = artistIndex <= 0
-    ? maxIndex
-    : artistIndex - 1;
-
-  updateArtistCarousel();
-}
-
-if (artistNext) {
-  artistNext.addEventListener("click", nextArtist);
-}
-
-if (artistPrev) {
-  artistPrev.addEventListener("click", prevArtist);
-}
-
-// Automatically rotate every 4 seconds
-setInterval(() => {
-  if (
-    window.innerWidth > 760 &&
-    artistWindow &&
-    !artistWindow.matches(":hover, :focus-within") &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    nextArtist();
+      artistTrack.style.transform = "translateX(0)";
+      artistMoving = false;
+    }, 650);
   }
-}, 4000);
 
-window.addEventListener("resize", updateArtistCarousel);
+  function prevArtist() {
+    if (artistMoving || window.innerWidth <= 760) return;
 
+    artistMoving = true;
 
+    artistTrack.style.transition = "none";
+
+    artistTrack.prepend(
+      artistTrack.lastElementChild
+    );
+
+    artistTrack.style.transform =
+      `translateX(-${getArtistStep()}px)`;
+
+    void artistTrack.offsetWidth;
+
+    artistTrack.style.transition = "transform .65s ease";
+    artistTrack.style.transform = "translateX(0)";
+
+    setTimeout(() => {
+      artistMoving = false;
+    }, 650);
+  }
+
+  if (artistNext) {
+    artistNext.addEventListener("click", nextArtist);
+  }
+
+  if (artistPrev) {
+    artistPrev.addEventListener("click", prevArtist);
+  }
+
+  // Automatically cycle through artists
+  setInterval(() => {
+    if (
+      window.innerWidth > 760 &&
+      !artistWindow?.matches(":hover, :focus-within") &&
+      !window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) {
+      nextArtist();
+    }
+  }, 3000);
+
+}
 
 /* ========================================
    SCROLL RESTORATION
