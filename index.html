@@ -1892,19 +1892,6 @@ if (artistTrack && artistTrack.children.length > 1) {
     artistPrev.addEventListener("click", prevArtist);
   }
 
-  // Automatically cycle through artists
-  setInterval(() => {
-    if (
-      window.innerWidth > 760 &&
-      !artistWindow?.matches(":hover, :focus-within") &&
-      !window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches
-    ) {
-      nextArtist();
-    }
-  }, 3000);
-
 }
 
 /* ========================================
