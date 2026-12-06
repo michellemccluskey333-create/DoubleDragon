@@ -644,25 +644,83 @@
 
 
   <script>
-
     /* ========================================
        EVENT LIST
 
-       ADD ALL NEW EVENTS HERE.
+       TO ADD A NEW EVENT:
+       1. Copy the upcoming event template.
+       2. Fill in the event details.
+       3. Change enabled: false to true.
 
        Events automatically move into the
        archive after their end date.
 
        Date format: YYYY-MM-DD
-
-       Use archive: true to manually place
-       an older event in the archive.
-
-       Announcements without an end date
-       remain at the top until archived.
     ======================================== */
 
     const events = [
+
+      // =====================================
+      // DEFAULT DISPLAY - DO NOT DELETE
+      // Appears when no upcoming events or
+      // announcements are active.
+      // =====================================
+
+      {
+        placeholder: true,
+        title: "Don't Miss Out!",
+        type: "What's Happening",
+        date: "",
+        endDate: "",
+        displayDate: "Stay Tuned",
+        image: "Images/events/shoulda.jpeg",
+        description: "Flash days, guest artists, special events and more. Follow us on Instagram to see what's happening at Double Dragon.",
+        link: "https://www.instagram.com/doubledragontattooomaha/",
+        linkText: "Follow Us on Instagram"
+      },
+
+
+      // =====================================
+      // UPCOMING EVENT TEMPLATE
+      // Copy and update for each new event.
+      // =====================================
+
+      {
+        enabled: false,
+        title: "Upcoming Event Title",
+        type: "Flash Day",
+        date: "",
+        endDate: "",
+        displayDate: "Event Date and Time",
+        image: "Images/events/shoulda.jpeg",
+        description: "Event details go here.",
+        link: "https://www.instagram.com/doubledragontattooomaha/",
+        linkText: "Event Details"
+      },
+
+
+      // =====================================
+      // SHOP ANNOUNCEMENT TEMPLATE
+      // Copy and update for each announcement.
+      // =====================================
+
+      {
+        enabled: false,
+        title: "Announcement Title",
+        type: "Shop Announcement",
+        date: "",
+        endDate: "",
+        displayDate: "Shop News",
+        image: "Images/events/shoulda.jpeg",
+        description: "Announcement details go here.",
+        link: "https://www.instagram.com/doubledragontattooomaha/",
+        linkText: "Learn More"
+      },
+
+
+      // =====================================
+      // PAST EVENTS
+      // =====================================
 
       {
         title: "Friday the 13th",
@@ -731,7 +789,20 @@
     const upcomingEvents = [];
     const pastEvents = [];
 
+    const placeholderEvent = events.find(
+      event => event.placeholder === true
+    );
+
     events.forEach(event => {
+
+      // Skip disabled templates and placeholder.
+
+      if (
+        event.enabled === false ||
+        event.placeholder === true
+      ) {
+        return;
+      }
 
       const finalDate = event.endDate || event.date;
 
@@ -750,19 +821,29 @@
 
     });
 
+
     // Upcoming events: nearest date first.
-    // Undated announcements appear afterward.
 
     upcomingEvents.sort((a, b) =>
       (a.date || "9999-12-31")
       .localeCompare(b.date || "9999-12-31")
     );
 
+
     // Past events: newest first.
 
     pastEvents.sort((a, b) =>
       (b.date || "").localeCompare(a.date || "")
     );
+
+
+    // Show default artwork when nothing is scheduled.
+
+    if (upcomingEvents.length === 0 && placeholderEvent) {
+
+      upcomingEvents.push(placeholderEvent);
+
+    }
 
 
     /* ========================================
