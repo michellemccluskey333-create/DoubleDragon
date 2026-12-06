@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -271,15 +270,27 @@
       color: var(--gold);
     }
 
+
+    /* Consistent poster dimensions */
+
     .event-card .poster-button {
+      position: relative;
+      width: 100%;
       aspect-ratio: 4 / 5;
-      padding: 12px;
+      flex: 0 0 auto;
+      min-height: 0;
+      padding: 0;
+      overflow: hidden;
     }
 
-    .event-card img {
-      width: 100%;
-      height: 100%;
+    .event-card .poster-button img {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
       object-fit: contain;
+      object-position: center;
     }
 
     .poster-button img {
@@ -305,10 +316,14 @@
       line-height: 1;
     }
 
+
+    /* Centered event information */
+
     .event-copy {
       flex: 1;
       padding: 20px;
       border-top: 1px solid var(--line);
+      text-align: center;
     }
 
     .event-date {
@@ -644,6 +659,7 @@
 
 
   <script>
+
     /* ========================================
        EVENT LIST
 
@@ -722,30 +738,32 @@
       // PAST EVENTS
       // =====================================
 
-    {
-  enabled: true,
-  title: "Welcome Asa Larson!",
-  type: "New Tattooer",
-  date: "2026-12-01",
-  endDate: "2026-12-31",
-  displayDate: "Joined December 1, 2026",
-  image: "Images/events/Asa_Announcement.png",
-  description: "We're excited to welcome Asa Larson to the Double Dragon crew! Check out his work and give him a follow.",
-  link: "https://www.instagram.com/asa_tattoos/",
-  linkText: "View Asa's Work"
-},
       {
-  title: "Steve Gatrost",
-  type: "Guest Artist",
-  date: "2026-11-20",
-  endDate: "2026-11-22",
-  displayDate: "November 20–22, 2026",
-  image: "Images/events/Steve_Gatrost_Announcement.png",
-  description: "Double Dragon Tattoo welcomed guest artist Steve Gatrost for three days of tattooing in November.",
-  instagram: "https://www.instagram.com/stevegatrost/",
-  archive: true
-},
-       {
+        enabled: true,
+        title: "Welcome Asa Larson!",
+        type: "New Tattooer",
+        date: "2026-12-01",
+        endDate: "2026-12-31",
+        displayDate: "Joined December 1, 2026",
+        image: "Images/events/Asa_Announcement.png",
+        description: "We're excited to welcome Asa Larson to the Double Dragon crew! Check out his work and give him a follow.",
+        link: "https://www.instagram.com/asa_tattoos/",
+        linkText: "View Asa's Work"
+      },
+
+      {
+        title: "Steve Gatrost",
+        type: "Guest Artist",
+        date: "2026-11-20",
+        endDate: "2026-11-22",
+        displayDate: "November 20–22, 2026",
+        image: "Images/events/Steve_Gatrost_Announcement.png",
+        description: "Double Dragon Tattoo welcomed guest artist Steve Gatrost for three days of tattooing in November.",
+        instagram: "https://www.instagram.com/stevegatrost/",
+        archive: true
+      },
+
+      {
         title: "Friday the 13th",
         type: "Flash Day",
         date: "2026-11-13",
