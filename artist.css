@@ -411,3 +411,41 @@ body {
     font-size: .65rem;
   }
 }
+/* ========================================
+   ARTIST CONTACT & INSTAGRAM BUTTONS
+======================================== */
+
+.artist-contact-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.artist-contact-buttons .artist-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.artist-instagram svg {
+  flex-shrink: 0;
+}
+
+.artist-instagram:hover {
+  box-shadow: 0 0 18px rgba(223, 51, 43, 0.25);
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+  .artist-contact-buttons {
+    justify-content: center;
+  }
+
+}
