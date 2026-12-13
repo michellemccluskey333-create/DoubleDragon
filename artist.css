@@ -449,3 +449,36 @@ body {
   }
 
 }
+/* ========================================
+   GALLERY IMAGE LAYOUTS
+======================================== */
+
+/* Wide photographs - preserve entire artwork */
+.artist-gallery img.wide-photo {
+  grid-column: span 2;
+  aspect-ratio: 2 / 1.15;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Wide photographs - fill the frame */
+.artist-gallery img.wide-photo-fill {
+  grid-column: span 2;
+  aspect-ratio: 2 / 1.15;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Mobile gallery */
+@media (max-width: 760px) {
+
+  .artist-gallery img.wide-photo,
+  .artist-gallery img.wide-photo-fill {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+}
