@@ -484,3 +484,14 @@ body {
   }
 
 }
+/* Wide photographs - preserve entire artwork */
+.artist-gallery img.wide-photo {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Wide photographs - fill the frame */
+.artist-gallery img.wide-photo-fill {
+  object-fit: cover;
+  object-position: center;
+}
