@@ -449,3 +449,14 @@ body {
   }
 
 }
+.artist-gallery img.wide-photo {
+  grid-column: span 2;
+  aspect-ratio: 2 / 1.15;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .artist-gallery img.wide-photo {
+    grid-column: 1 / -1;
+  }
+}
