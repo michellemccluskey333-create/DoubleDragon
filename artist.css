@@ -460,3 +460,15 @@ body {
     grid-column: 1 / -1;
   }
 }
+.artist-gallery img.wide-photo-fill {
+  grid-column: span 2;
+  aspect-ratio: 2 / 1.15;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 760px) {
+  .artist-gallery img.wide-photo-fill {
+    grid-column: 1 / -1;
+  }
+}
