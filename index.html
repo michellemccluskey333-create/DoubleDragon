@@ -1,11 +1,12 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Double Dragon Tattoo</title>
+
+<meta name="description" content="Double Dragon Tattoo in Omaha, Nebraska. Walk-in tattoos, custom tattooing and traditional flash, from bold lines to fine lines and everything in between.">
+
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,12 +20,13 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 
-
 <style>
+
 /* ========================================
    DOUBLE DRAGON TATTOO
    BRAND COLORS AND GLOBAL STYLES
 ======================================== */
+
 :root {
   --bg: #000000;
   --cream: #f2d96b;
@@ -36,8 +38,11 @@
   --line: rgba(238,204,80,.22);
   --ease: cubic-bezier(.22,.61,.36,1);
 }
+
 * { box-sizing: border-box; }
+
 html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -45,14 +50,18 @@ body {
   font-family: "Raleway", Arial, sans-serif;
   overflow-x: hidden;
 }
+
 body.intro-running { overflow: hidden; }
+
 img { display: block; max-width: 100%; }
+
 a { color: inherit; }
 
 
 /* ========================================
    BLACKOUT INTRO
 ======================================== */
+
 .blackout {
   position: fixed;
   inset: 0;
@@ -62,13 +71,15 @@ a { color: inherit; }
   pointer-events: none;
   transition: opacity .9s ease;
 }
+
 body.hero-live .blackout { opacity: 0; }
 
-
 /* Safety fallback */
+
 .blackout {
   animation: blackout-failsafe 0s linear 5s forwards;
 }
+
 @keyframes blackout-failsafe {
   to { visibility: hidden; }
 }
@@ -77,6 +88,7 @@ body.hero-live .blackout { opacity: 0; }
 /* ========================================
    ANIMATED DOUBLE DRAGON LOGO
 ======================================== */
+
 .site-logo {
   position: fixed;
   z-index: 1000;
@@ -95,13 +107,11 @@ body.hero-live .blackout { opacity: 0; }
     opacity .25s ease;
 }
 
-
 body.logo-settling .site-logo {
   top: 15px;
   width: min(32vw,380px);
   transform: translate(-50%,0);
 }
-
 
 body.scrolled .site-logo {
   top: 8px;
@@ -113,6 +123,7 @@ body.scrolled .site-logo {
 /* ========================================
    FIXED HEADER
 ======================================== */
+
 .fixed-top-bar {
   position: fixed;
   top: 0;
@@ -127,12 +138,14 @@ body.scrolled .site-logo {
   pointer-events: none;
   transition: opacity .25s ease;
 }
+
 body.scrolled .fixed-top-bar { opacity: 1; }
 
 
 /* ========================================
    HAMBURGER MENU
 ======================================== */
+
 .menu-toggle {
   position: fixed;
   top: 28px;
@@ -148,15 +161,18 @@ body.scrolled .fixed-top-bar { opacity: 1; }
   transition: opacity .7s ease, border-color .2s,
     background .2s, box-shadow .2s;
 }
+
 body.nav-live .menu-toggle {
   opacity: 1;
   pointer-events: auto;
 }
+
 .menu-toggle:hover {
   border-color: var(--red);
   background: var(--red-soft);
   box-shadow: 0 0 12px var(--red-glow);
 }
+
 .menu-toggle span {
   display: block;
   width: 24px;
@@ -165,12 +181,15 @@ body.nav-live .menu-toggle {
   background: var(--cream);
   transition: transform .25s ease, opacity .25s ease;
 }
+
 body.menu-open .menu-toggle span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
+
 body.menu-open .menu-toggle span:nth-child(2) {
   opacity: 0;
 }
+
 body.menu-open .menu-toggle span:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
@@ -179,6 +198,7 @@ body.menu-open .menu-toggle span:nth-child(3) {
 /* ========================================
    BOOK NOW BUTTON
 ======================================== */
+
 .book-top {
   position: fixed;
   top: 28px;
@@ -199,10 +219,12 @@ body.menu-open .menu-toggle span:nth-child(3) {
   transition: opacity .7s ease, background .2s,
     color .2s, border-color .2s, box-shadow .2s;
 }
+
 body.nav-live .book-top {
   opacity: 1;
   pointer-events: auto;
 }
+
 .book-top:hover {
   background: var(--red-soft);
   color: #fff3bd;
@@ -214,6 +236,7 @@ body.nav-live .book-top {
 /* ========================================
    SLIDE-OUT NAVIGATION
 ======================================== */
+
 .pull-menu {
   position: fixed;
   top: 0;
@@ -230,9 +253,11 @@ body.nav-live .book-top {
   transition: transform .45s var(--ease);
   overflow: hidden;
 }
+
 body.menu-open .pull-menu {
   transform: translateX(0);
 }
+
 .menu-content {
   position: relative;
   z-index: 2;
@@ -240,11 +265,13 @@ body.menu-open .pull-menu {
   display: flex;
   flex-direction: column;
 }
+
 .pull-menu-links {
   display: flex;
   flex-direction: column;
   gap: 22px;
 }
+
 .pull-menu a {
   position: relative;
   width: fit-content;
@@ -256,6 +283,7 @@ body.menu-open .pull-menu {
   text-decoration: none;
   padding-bottom: 8px;
 }
+
 .pull-menu a::after {
   content: "";
   position: absolute;
@@ -267,11 +295,14 @@ body.menu-open .pull-menu {
   box-shadow: 0 0 8px var(--red-glow);
   transition: width .22s ease;
 }
+
 .pull-menu a:hover::after { width: 100%; }
+
 .pull-menu a:hover {
   color: #fff3bd;
   text-shadow: 0 0 10px var(--red-glow);
 }
+
 .pull-menu .menu-book-btn {
   margin-top: 18px;
   width: 100%;
@@ -282,12 +313,15 @@ body.menu-open .pull-menu {
   text-align: center;
   background: rgba(189,48,40,.055);
 }
+
 .pull-menu .menu-book-btn::after { display: none; }
+
 .pull-menu .menu-book-btn:hover {
   background: var(--red-soft);
   border-color: var(--red);
   box-shadow: 0 0 24px var(--red-glow);
 }
+
 .no-piercer-note {
   margin: 34px 0 0;
   padding-top: 16px;
@@ -298,6 +332,7 @@ body.menu-open .pull-menu {
   letter-spacing: .12em;
   text-transform: uppercase;
 }
+
 .menu-logo-small {
   position: absolute;
   left: 50%;
@@ -308,6 +343,7 @@ body.menu-open .pull-menu {
   filter: drop-shadow(0 0 12px var(--red-glow));
   pointer-events: none;
 }
+
 .menu-backdrop {
   position: fixed;
   inset: 0;
@@ -317,6 +353,7 @@ body.menu-open .pull-menu {
   pointer-events: none;
   transition: opacity .3s ease;
 }
+
 body.menu-open .menu-backdrop {
   opacity: 1;
   pointer-events: auto;
@@ -326,12 +363,14 @@ body.menu-open .menu-backdrop {
 /* ========================================
    HERO IMAGE AND INTRO
 ======================================== */
+
 .hero {
   position: relative;
   min-height: 100vh;
   background: #000;
   overflow: hidden;
 }
+
 .hero-media {
   position: absolute;
   inset: 0;
@@ -343,13 +382,16 @@ body.menu-open .menu-backdrop {
     transform 1.4s var(--ease),
     filter 1.4s ease;
 }
+
 body.hero-live .hero-media {
   opacity: 1;
   transform: scale(1);
 }
+
 body.hero-bright .hero-media {
   filter: brightness(.72) contrast(1.06) saturate(.72);
 }
+
 .hero-media::after {
   content: "";
   position: absolute;
@@ -368,6 +410,7 @@ body.hero-bright .hero-media {
       rgba(0,0,0,.42) 100%);
   pointer-events: none;
 }
+
 .hero-img {
   position: absolute;
   inset: 0;
@@ -382,6 +425,7 @@ body.hero-bright .hero-media {
 /* ========================================
    HERO TEXT - VINTAGE SIGN IMAGE
 ======================================== */
+
 .hero-text {
   position: absolute;
   z-index: 20;
@@ -395,10 +439,12 @@ body.hero-bright .hero-media {
   transform: translate(-50%,14px);
   transition: opacity .8s ease, transform .8s ease;
 }
+
 body.nav-live .hero-text {
   opacity: 1;
   transform: translate(-50%,0);
 }
+
 .hero-sign-image {
   display: block;
   width: 100%;
@@ -408,10 +454,10 @@ body.nav-live .hero-text {
 }
 
 
-
 /* ========================================
    SHARED SECTION STYLES
 ======================================== */
+
 .section-kicker {
   margin: 0 0 16px;
   color: #eecc50;
@@ -420,12 +466,14 @@ body.nav-live .hero-text {
   letter-spacing: .22em;
   text-transform: uppercase;
 }
+
 .artists-section,
 .about-section,
 .instagram-section,
 .location-section {
   border-top: 1px solid var(--line);
 }
+
 .artists-section h2,
 .instagram-section h2,
 .location-section h2 {
@@ -440,6 +488,7 @@ body.nav-live .hero-text {
 /* ========================================
    ABOUT SECTION AND SLIDESHOW
 ======================================== */
+
 .about-section {
   display: grid;
   grid-template-columns:
@@ -449,6 +498,7 @@ body.nav-live .hero-text {
   padding: 110px 8vw;
   background: #000;
 }
+
 .about-slideshow {
   position: relative;
   width: 100%;
@@ -457,6 +507,7 @@ body.nav-live .hero-text {
   border: 1px solid var(--line);
   box-shadow: 0 0 30px rgba(189,48,40,.08);
 }
+
 .about-slide {
   position: absolute;
   inset: 0;
@@ -466,7 +517,9 @@ body.nav-live .hero-text {
   opacity: 0;
   transition: opacity 1.2s ease;
 }
+
 .about-slide.active { opacity: 1; }
+
 .about-copy h2 {
   margin: 0 0 24px;
   font-size: clamp(2rem,4vw,4rem);
@@ -475,6 +528,7 @@ body.nav-live .hero-text {
   letter-spacing: .08em;
   text-transform: uppercase;
 }
+
 .about-copy p {
   max-width: 560px;
   margin: 0 0 18px;
@@ -482,6 +536,7 @@ body.nav-live .hero-text {
   line-height: 1.75;
   color: rgba(242,217,107,.72);
 }
+
 .about-copy .section-kicker {
   color: #eecc50;
   font-size: .82rem;
@@ -491,30 +546,36 @@ body.nav-live .hero-text {
 /* ========================================
    ARTISTS CAROUSEL
 ======================================== */
+
 .artists-section {
   padding: 110px 8vw;
   background: #000;
 }
+
 .artist-carousel {
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 18px;
   align-items: center;
 }
+
 .artist-window {
   overflow: hidden;
   width: 100%;
 }
+
 .artist-track {
   display: flex;
   gap: 24px;
   transition: transform .4s var(--ease);
 }
+
 .artist-card {
   flex: 0 0 calc((100% - 72px)/4);
   text-decoration: none;
   color: var(--cream);
 }
+
 .artist-card img {
   width: 100%;
   aspect-ratio: 1/1.15;
@@ -524,22 +585,26 @@ body.nav-live .hero-text {
   transition: transform .25s ease,
     filter .25s ease, border-color .25s ease;
 }
+
 .artist-card:hover img {
   transform: translateY(-5px);
   filter: grayscale(0) brightness(1.06);
   border-color: var(--red);
   box-shadow: 0 0 28px var(--red-glow);
 }
+
 .artist-card h3 {
   margin: 14px 0 5px;
   font-size: 1rem;
   letter-spacing: .12em;
   text-transform: uppercase;
 }
+
 .artist-card:hover h3 {
   color: #fff3bd;
   text-shadow: 0 0 10px var(--red-glow);
 }
+
 .artist-card p {
   margin: 0;
   color: var(--muted);
@@ -547,6 +612,7 @@ body.nav-live .hero-text {
   font-size: .72rem;
   letter-spacing: .08em;
 }
+
 .artist-arrow {
   width: 42px;
   height: 42px;
@@ -557,6 +623,7 @@ body.nav-live .hero-text {
   line-height: 1;
   cursor: pointer;
 }
+
 .artist-arrow:hover {
   background: var(--red-soft);
 }
@@ -565,16 +632,20 @@ body.nav-live .hero-text {
 /* ========================================
    INSTAGRAM GALLERIES
 ======================================== */
+
 .instagram-section {
   padding: 100px 8vw;
   background: #050505;
   border-bottom: 1px solid var(--line);
 }
+
 .instagram-inner {
   max-width: 1180px;
   margin: 0 auto;
 }
+
 .instagram-section h2 { margin-bottom: 20px; }
+
 .instagram-intro {
   max-width: 720px;
   margin: 0 0 56px;
@@ -582,8 +653,11 @@ body.nav-live .hero-text {
   line-height: 1.75;
   color: rgba(242,217,107,.72);
 }
+
 .instagram-group { margin-top: 54px; }
+
 .instagram-group:first-of-type { margin-top: 0; }
+
 .instagram-group-heading {
   display: flex;
   align-items: end;
@@ -593,12 +667,14 @@ body.nav-live .hero-text {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
 }
+
 .instagram-group-heading h3 {
   margin: 0;
   font-size: 1rem;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
+
 .instagram-group-heading a {
   color: #eecc50;
   font-family: Arial,sans-serif;
@@ -607,30 +683,36 @@ body.nav-live .hero-text {
   text-transform: uppercase;
   text-decoration: none;
 }
+
 .instagram-group-heading a:hover {
   color: var(--red);
 }
+
 .instagram-photo-grid {
   display: grid;
   grid-template-columns: repeat(3,1fr);
   gap: 18px;
 }
+
 .instagram-photo-grid a,
 .instagram-photo-grid img {
   display: block;
   width: 100%;
 }
+
 .instagram-photo-grid a {
   aspect-ratio: 1/1;
   overflow: hidden;
   border: 1px solid var(--line);
 }
+
 .instagram-photo-grid img {
   height: 100%;
   object-fit: cover;
   filter: grayscale(.15);
   transition: transform .25s ease, filter .25s ease;
 }
+
 .instagram-photo-grid a:hover img {
   transform: none;
   filter: brightness(1.06);
@@ -640,10 +722,12 @@ body.nav-live .hero-text {
 /* ========================================
    LOCATION
 ======================================== */
+
 .location-section {
   padding: 100px 8vw;
   background: #000;
 }
+
 .location-grid {
   display: grid;
   grid-template-columns:
@@ -651,6 +735,7 @@ body.nav-live .hero-text {
   gap: 48px;
   align-items: stretch;
 }
+
 .location-copy {
   font-family: Arial,sans-serif;
   font-size: .9rem;
@@ -659,17 +744,21 @@ body.nav-live .hero-text {
   text-transform: uppercase;
   color: rgba(242,217,107,.75);
 }
+
 .location-copy a {
   color: var(--cream);
   text-decoration: none;
 }
+
 .location-copy a:hover { color: var(--red); }
+
 .location-button {
   display: inline-block;
   margin-top: 20px;
   padding: 13px 20px;
   border: 1px solid var(--red-border);
 }
+
 .location-map {
   width: 100%;
   min-height: 320px;
@@ -681,6 +770,7 @@ body.nav-live .hero-text {
 /* ========================================
    FOOTER
 ======================================== */
+
 .site-footer {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -695,20 +785,26 @@ body.nav-live .hero-text {
   letter-spacing: .14em;
   text-transform: uppercase;
 }
+
 .site-footer p {
   margin: 0;
   justify-self: center;
   text-align: center;
 }
+
 .site-footer a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   text-decoration: none;
 }
+
 .site-footer a:first-child { justify-self: start; }
+
 .site-footer a:last-child { justify-self: end; }
+
 .site-footer a:hover { color: var(--red); }
+
 .site-footer .footer-ig-icon {
   width: 18px;
   height: 18px;
@@ -719,32 +815,40 @@ body.nav-live .hero-text {
 /* ========================================
    TABLET
 ======================================== */
+
 @media (max-width:1050px) {
-  .site-logo { width: min(78vw,620px); }
+
+  .site-logo {
+    width: min(78vw,620px);
+  }
+
   body.logo-settling .site-logo {
     top: 22px;
     width: min(62vw,460px);
     transform: translate(-50%,0);
   }
+
   body.scrolled .site-logo {
     top: 10px;
     width: min(34vw,260px);
   }
+
   .hero-text {
     width: min(58vw,600px);
   }
+
 }
 
 
 /* ========================================
    MOBILE
 ======================================== */
+
 @media (max-width:640px) {
+
   .hero { min-height: 100svh; }
 
-
   .site-logo { width: min(84vw,520px); }
-
 
   body.logo-settling .site-logo {
     top: 82px;
@@ -752,9 +856,7 @@ body.nav-live .hero-text {
     transform: translate(-50%,0);
   }
 
-
   .fixed-top-bar { display: none; }
-
 
   .site-logo,
   .menu-toggle,
@@ -762,11 +864,11 @@ body.nav-live .hero-text {
     position: absolute;
   }
 
-
   .menu-toggle {
     top: 24px;
     left: 18px;
   }
+
   .book-top {
     top: 24px;
     right: 18px;
@@ -774,29 +876,30 @@ body.nav-live .hero-text {
     font-size: .62rem;
     letter-spacing: .12em;
   }
+
   .pull-menu {
     width: 86vw;
     padding: 88px 28px 30px;
   }
+
   .menu-logo-small {
     width: 120px;
     bottom: 48px;
   }
 
-
   .hero-img {
     object-fit: cover;
     object-position: center;
   }
+
   .hero-media {
     filter: brightness(.08) contrast(1.08) saturate(.45);
   }
+
   body.hero-bright .hero-media {
     filter: brightness(.66) contrast(1.12) saturate(.45);
   }
 
-
-  /* Center vintage lettering on mobile */
   .hero-text {
     left: 50%;
     right: auto;
@@ -806,61 +909,71 @@ body.nav-live .hero-text {
     text-align: center;
     transform: translate(-50%,14px);
   }
+
   body.nav-live .hero-text {
     transform: translate(-50%,0);
   }
+
   .hero-sign-image {
     width: 100%;
     height: auto;
   }
-
 
   .about-section {
     grid-template-columns: 1fr;
     gap: 38px;
     padding: 76px 28px;
   }
+
   .about-slideshow { aspect-ratio: 4/4.6; }
+
   .about-copy h2 {
     font-size: clamp(1.85rem,8vw,2.8rem);
   }
+
   .artist-carousel { grid-template-columns: 1fr; }
   .artist-arrow { display: none; }
   .artist-window { overflow-x: auto; }
   .artist-track { gap: 16px; }
   .artist-card { flex: 0 0 72%; }
+
   .artists-section { padding: 76px 28px; }
   .instagram-section { padding: 76px 28px; }
   .instagram-intro { margin-bottom: 42px; }
   .instagram-group { margin-top: 46px; }
+
   .instagram-group-heading { display: block; }
   .instagram-group-heading h3 { margin-bottom: 10px; }
   .instagram-photo-grid { gap: 8px; }
+
   .location-section { padding: 76px 28px; }
   .location-grid { grid-template-columns: 1fr; }
   .location-map { min-height: 280px; }
+
   .site-footer {
     grid-template-columns: 1fr;
     justify-items: center;
     text-align: center;
   }
+
   .site-footer a:first-child,
   .site-footer a:last-child {
     justify-self: center;
   }
+
 }
+
+
 /* ========================================
    SIMPLIFIED HERO DESIGN
 ======================================== */
 
-/* Larger main logo after opening animation */
 body.logo-settling:not(.scrolled) .site-logo {
   top: 8%;
   width: min(48vw,580px);
   transform: translate(-50%,0);
 }
 
-/* Walk-in message positioning */
 .hero-text {
   bottom: 24%;
   width: 90%;
@@ -868,8 +981,6 @@ body.logo-settling:not(.scrolled) .site-logo {
   text-align: center;
 }
 
-
-/* Walk-in message styling */
 .walk-in-label {
   display: inline-block;
   padding: 12px 30px;
@@ -886,16 +997,23 @@ body.logo-settling:not(.scrolled) .site-logo {
   box-shadow: 0 0 15px var(--red-glow);
 }
 
+
 /* Tablet */
+
 @media (max-width:1050px) {
+
   body.logo-settling:not(.scrolled) .site-logo {
     top: 10%;
     width: min(65vw,520px);
   }
+
 }
 
+
 /* Mobile */
+
 @media (max-width:640px) {
+
   body.logo-settling .site-logo {
     top: 16%;
     width: min(84vw,420px);
@@ -913,16 +1031,20 @@ body.logo-settling:not(.scrolled) .site-logo {
   }
 
   .walk-in-label {
-  font-size: 1.6rem;
-  padding: 12px 24px;
-  letter-spacing: .06em;
+    font-size: 1.6rem;
+    padding: 12px 24px;
+    letter-spacing: .06em;
+  }
+
 }
-}
+
+
 /* Matching section titles */
+
 .about-copy h2,
 .artists-section h2,
 .instagram-section h2,
-   .location-section h2 {
+.location-section h2 {
   color: #df332b;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
@@ -931,10 +1053,15 @@ body.logo-settling:not(.scrolled) .site-logo {
   line-height: 1.1;
   text-transform: uppercase;
 }
+
+
 /* Bold final walk-in message */
+
 .about-copy p:last-child {
   font-weight: 700;
 }
+
+
 /* Instagram portfolio - full photographs */
 
 .instagram-photo-grid {
@@ -955,15 +1082,20 @@ body.logo-settling:not(.scrolled) .site-logo {
   filter: none;
 }
 
+
 /* Instagram portfolio - mobile */
 
 @media (max-width: 640px) {
+
   .instagram-photo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
+
 }
-   /* Walk-ins Welcome accent */
+
+
+/* Walk-ins Welcome accent */
 
 .location-section .location-walk-ins {
   color: #f2d96b;
@@ -985,7 +1117,9 @@ body.logo-settling:not(.scrolled) .site-logo {
   font-size: 1.3em;
   text-shadow: none;
 }
-   /* Walk-ins Welcome neon border glow */
+
+
+/* Walk-ins Welcome neon border glow */
 
 .hero .walk-in-label {
   border-color: #ff493d;
@@ -996,7 +1130,8 @@ body.logo-settling:not(.scrolled) .site-logo {
     0 0 36px rgba(255, 59, 47, .25);
 }
 
-   /* ========================================
+
+/* ========================================
    EVENTS AND SHOP HOMEPAGE
 ======================================== */
 
@@ -1092,6 +1227,7 @@ body.logo-settling:not(.scrolled) .site-logo {
   box-shadow: 0 0 20px var(--red-glow);
 }
 
+
 /* Allow additional hamburger menu links */
 
 .pull-menu {
@@ -1110,15 +1246,16 @@ body.logo-settling:not(.scrolled) .site-logo {
   transform: none;
 }
 
+
 /* Mobile events and shop */
 
 @media (max-width: 640px) {
 
-.extras-section {
-  padding: 65px 8vw;
-  background: #000;
-  border-top: 1px solid var(--line);
-}
+  .extras-section {
+    padding: 65px 8vw;
+    background: #000;
+    border-top: 1px solid var(--line);
+  }
 
   .extras-grid {
     grid-template-columns: 1fr;
@@ -1134,11 +1271,12 @@ body.logo-settling:not(.scrolled) .site-logo {
   }
 
 }
-   /* ========================================
+
+
+/* ========================================
    SUBTLE HOMEPAGE HEADING REFINEMENTS
 ======================================== */
 
-/* Soft red glow on selected section titles */
 .artists-section h2,
 .instagram-section h2 {
   text-shadow:
@@ -1146,23 +1284,152 @@ body.logo-settling:not(.scrolled) .site-logo {
     0 0 35px rgba(223, 51, 43, .08);
 }
 
-/* Center More from Double Dragon */
 .extras-section > .section-kicker {
   text-align: center;
   margin-bottom: 28px;
 }
 
-/* Center artist names beneath photographs */
 .artist-card h3 {
   text-align: center;
 }
+
+
+/* ========================================
+   NEW WALK-IN INTRO AND APPOINTMENT REQUEST
+   Compact hero + separate introductory section
+======================================== */
+
+/* Shorten the hero */
+
+.hero {
+  min-height: max(440px, 68vh);
+  min-height: max(440px, 68svh);
+}
+
+
+/* Keep the animated logo proportional */
+
+body.logo-settling:not(.scrolled) .site-logo {
+  top: clamp(32px, 6vh, 72px);
+  width: min(48vw, 580px, 52vh);
+  width: min(48vw, 580px, 52svh);
+  transform: translate(-50%, 0);
+}
+
+
+/* Maintain space between logo and neon sign */
+
+.hero-text {
+  bottom: 16%;
+}
+
+
+/* New section directly below the hero */
+
+.walk-in-intro {
+  padding: 32px 7vw 42px;
+  background: #000;
+  border-top: 1px solid var(--red-border);
+  text-align: center;
+}
+
+.walk-in-intro p {
+  max-width: 1050px;
+  margin: 0 auto 28px;
+  color: #e8d9a4;
+  font-family: "Raleway", Arial, sans-serif;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  line-height: 1.65;
+}
+
+
+/* Request an Appointment button */
+
+.appointment-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 13px 28px;
+  border: 1px solid var(--red-border);
+  color: var(--cream);
+  background: transparent;
+  font-family: Arial, sans-serif;
+  font-size: 0.83rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  transition: background .25s ease,
+              border-color .25s ease,
+              box-shadow .25s ease,
+              color .25s ease;
+}
+
+.appointment-btn:hover,
+.appointment-btn:focus-visible {
+  background: var(--red-soft);
+  color: #fff3bd;
+  border-color: var(--red);
+  box-shadow: 0 0 18px var(--red-glow);
+}
+
+.appointment-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+
+/* Mobile walk-in intro adjustments */
+
+@media (max-width: 640px) {
+
+  .hero {
+    min-height: max(430px, 65vh);
+    min-height: max(430px, 65svh);
+  }
+
+  body.logo-settling:not(.scrolled) .site-logo,
+  body.logo-settling.scrolled .site-logo {
+    top: 80px;
+    width: min(82vw, 340px, 48vh);
+    width: min(82vw, 340px, 48svh);
+    transform: translate(-50%, 0);
+  }
+
+  .hero-text {
+    bottom: 14%;
+  }
+
+  .walk-in-intro {
+    padding: 27px 22px 34px;
+  }
+
+  .walk-in-intro p {
+    margin-bottom: 22px;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+  }
+
+  .appointment-btn {
+    padding: 13px 18px;
+    font-size: 0.75rem;
+    letter-spacing: 0.11em;
+  }
+
+}
+
 </style>
 </head>
 
 
-
 <body class="intro-running">
-
 
 <div class="fixed-top-bar" aria-hidden="true"></div>
 <div class="blackout" aria-hidden="true"></div>
@@ -1171,6 +1438,7 @@ body.logo-settling:not(.scrolled) .site-logo {
 <!-- ========================================
      ANIMATED DOUBLE DRAGON LOGO
 ======================================== -->
+
 <img
   src="Images/Double Dragon Tattoo Logo.png"
   alt="Double Dragon Tattoo"
@@ -1179,6 +1447,7 @@ body.logo-settling:not(.scrolled) .site-logo {
 
 
 <!-- Navigation controls -->
+
 <button class="menu-toggle" type="button"
   aria-label="Open menu" aria-expanded="false">
   <span></span>
@@ -1186,46 +1455,52 @@ body.logo-settling:not(.scrolled) .site-logo {
   <span></span>
 </button>
 
-
 <a href="https://www.instagram.com/doubledragontattooomaha/"
   target="_blank"
   rel="noopener noreferrer"
   class="book-top">Book Now</a>
 
-
 <div class="menu-backdrop" aria-hidden="true"></div>
 
 
+<!-- ========================================
+     NAVIGATION MENU
+======================================== -->
+
 <nav class="pull-menu" aria-label="Main navigation">
+
   <div class="menu-content">
+
     <div>
+
       <div class="pull-menu-links">
-  <a href="#about">About</a>
-  <a href="#tattooers">Tattooers</a>
-  <a href="events.html">Events</a>
-  <a href="shop.html">Shop</a>
-  <a href="#instagram">Instagram</a>
-  <a href="#location">Location</a>
 
-  <a href="https://www.instagram.com/doubledragontattooomaha/"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="menu-book-btn">Book Now</a>
-</div>
-    
+        <a href="#about">About</a>
+        <a href="#tattooers">Tattooers</a>
+        <a href="events.html">Events</a>
+        <a href="shop.html">Shop</a>
+        <a href="#instagram">Instagram</a>
+        <a href="#location">Location</a>
 
+        <a href="https://www.instagram.com/doubledragontattooomaha/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="menu-book-btn">Book Now</a>
+
+      </div>
 
       <p class="no-piercer-note">NO PIERCING SERVICES</p>
 
-
-      <!-- Small Double Dragon logo in menu -->
       <img
         src="Images/Double Dragon Tattoo Logo.png"
         alt="Double Dragon Tattoo logo"
         class="menu-logo-small"
       >
+
     </div>
+
   </div>
+
 </nav>
 
 
@@ -1235,25 +1510,55 @@ body.logo-settling:not(.scrolled) .site-logo {
 <!-- ========================================
      HERO
 ======================================== -->
+
 <section class="hero">
 
-
-  <!-- Background tattoo photograph -->
   <div class="hero-media" aria-hidden="true">
+
     <img
       src="Images/hero-image.jpeg"
       alt=""
       class="hero-img"
     >
+
   </div>
 
 
-  <!-- Vintage tattoo lettering -->
-<!-- Hero walk-in message -->
-<div class="hero-text">
-  <span class="walk-in-label">Walk-ins Welcome</span>
-</div>
+  <!-- Neon walk-in message -->
 
+  <div class="hero-text">
+
+    <span class="walk-in-label">Walk-ins Welcome</span>
+
+  </div>
+
+</section>
+
+
+<!-- ========================================
+     NEW WALK-IN INTRO AND APPOINTMENT REQUEST
+======================================== -->
+
+<section class="walk-in-intro"
+  aria-label="Walk-in tattoos and appointments">
+
+  <p>
+    Looking for walk-in tattoos near me? At Double Dragon Tattoo in Omaha,
+    our tattooers can usually accommodate small or simple designs the same day.
+    Whether you have something planned or just feel like getting tattooed,
+    stop in and see us!
+  </p>
+
+  <!-- Replace Instagram URL with Tally form URL when ready -->
+
+  <a href="https://www.instagram.com/doubledragontattooomaha/"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="appointment-btn">
+
+    Request an Appointment
+
+  </a>
 
 </section>
 
@@ -1261,26 +1566,22 @@ body.logo-settling:not(.scrolled) .site-logo {
 <!-- ========================================
      ABOUT SHOP AND SLIDESHOW
 ======================================== -->
-<section class="about-section" id="about">
 
+<section class="about-section" id="about">
 
   <div class="about-slideshow">
 
-
-<img src="Images/EricStation.jpeg"
-  alt="Double Dragon Tattoo interior"
-  class="about-slide active">
-
+    <img src="Images/EricStation.jpeg"
+      alt="Double Dragon Tattoo interior"
+      class="about-slide active">
 
     <img src="Images/flags.jpeg"
       alt="Double Dragon Tattoo shop interior"
       class="about-slide">
 
-
     <img src="Images/darkcorner.jpeg"
       alt="Double Dragon Tattoo studio space"
       class="about-slide">
-
 
     <img src="Images/ring.jpeg"
       alt="Double Dragon Tattoo interior details"
@@ -1290,9 +1591,10 @@ body.logo-settling:not(.scrolled) .site-logo {
 
 
   <div class="about-copy">
-    <p class="section-kicker">About the shop</p>
-    <h2>Double Dragon Tattoo</h2>
 
+    <p class="section-kicker">About the shop</p>
+
+    <h2>Double Dragon Tattoo</h2>
 
     <p>
       Double Dragon Tattoo is a Walk-In friendly tattoo shop in Omaha,
@@ -1300,29 +1602,30 @@ body.logo-settling:not(.scrolled) .site-logo {
     </p>
 
     <p>
-      Double Dragon Tattoo was built to be the kind of shop we'd want to get 
-       tattooed at ourselves. We believe a good tattoo shop should be clean, 
-       friendly, and professional. From bold lines to fine lines and everything 
-       in between, we work with you to create a tattoo you'll love.
+      Double Dragon Tattoo was built to be the kind of shop we'd want to get
+      tattooed at ourselves. We believe a good tattoo shop should be clean,
+      friendly, and professional. From bold lines to fine lines and everything
+      in between, we work with you to create a tattoo you'll love.
     </p>
 
-     <p> Walk-In's Welcome. Come get tattooed! </p>
+    <p>Walk-In's Welcome. Come get tattooed!</p>
+
   </div>
+
 </section>
 
 
 <!-- ========================================
      ARTISTS CAROUSEL
 ======================================== -->
+
 <section class="artists-section" id="tattooers">
 
-
   <p class="section-kicker">Tattooers</p>
+
   <h2>Meet the Artists</h2>
 
-
   <div class="artist-carousel">
-
 
     <button class="artist-arrow artist-prev"
       type="button" aria-label="Previous artists">
@@ -1331,57 +1634,82 @@ body.logo-settling:not(.scrolled) .site-logo {
 
 
     <div class="artist-window">
+
       <div class="artist-track">
 
 
         <a href="Scott.html" class="artist-card">
+
           <img src="Images/artists/Scott.jpeg"
             alt="Scott Pauls">
+
           <h3>Scott</h3>
+
         </a>
 
 
         <a href="Eric.html" class="artist-card">
+
           <img src="Images/artists/Eric.jpeg"
             alt="Eric Saner">
+
           <h3>Eric</h3>
+
         </a>
 
 
         <a href="Chris.html" class="artist-card">
+
           <img src="Images/artists/Chris.jpeg"
             alt="Chris Martini">
+
           <h3>Chris</h3>
+
         </a>
 
 
         <a href="Heath.html" class="artist-card">
+
           <img src="Images/artists/Heath.png"
             alt="Heath Preheim">
+
           <h3>Heath</h3>
+
         </a>
 
 
         <a href="asa.html" class="artist-card">
+
           <img src="Images/artists/asalarson.jpeg"
             alt="Asa Larson">
+
           <h3>Asa</h3>
+
         </a>
 
 
         <a href="Greg.html" class="artist-card">
+
           <img src="Images/artists/greg.jpeg"
             alt="Greg Fountain">
+
           <h3>Greg</h3>
+
         </a>
 
-         <a href="Sunshine.html" class="artist-card">
+
+        <a href="Sunshine.html" class="artist-card">
+
           <img src="Images/artists/sunshine.png"
             alt="Sunshine Volz">
+
           <h3>Sunshine</h3>
+
         </a>
 
+
       </div>
+
     </div>
 
 
@@ -1392,20 +1720,23 @@ body.logo-settling:not(.scrolled) .site-logo {
 
 
   </div>
+
 </section>
 
 
 <!-- ========================================
      INSTAGRAM SECTION
 ======================================== -->
+
 <section class="instagram-section"
   id="instagram" aria-labelledby="instagram-title">
 
 
   <div class="instagram-inner">
-    <p class="section-kicker">Instagram</p>
-    <h2 id="instagram-title">Follow the Work</h2>
 
+    <p class="section-kicker">Instagram</p>
+
+    <h2 id="instagram-title">Follow the Work</h2>
 
     <p class="instagram-intro">
       Follow us on Instagram for current work,
@@ -1414,75 +1745,112 @@ body.logo-settling:not(.scrolled) .site-logo {
 
 
     <div class="instagram-group">
+
       <div class="instagram-group-heading">
+
         <h3>The Shop</h3>
+
         <a href="https://www.instagram.com/doubledragontattooomaha/"
           target="_blank" rel="noopener noreferrer">
           @doubledragontattooomaha
         </a>
+
       </div>
 
 
       <div class="instagram-photo-grid">
 
+
         <a href="https://www.instagram.com/doubledragontattooomaha/"
           target="_blank" rel="noopener noreferrer">
+
           <img src="Images/instagram/heath_mary.jpeg"
             alt="Heath Cosmic Mary">
+
         </a>
+
 
         <a href="https://www.instagram.com/doubledragontattooomaha/"
           target="_blank" rel="noopener noreferrer">
+
           <img src="Images/instagram/chris_back.jpeg"
             alt="Back piece Martini">
+
         </a>
+
 
         <a href="https://www.instagram.com/doubledragontattooomaha/"
           target="_blank" rel="noopener noreferrer">
+
           <img src="Images/instagram/scott_bear.jpeg"
             alt="Scott BearBorg">
+
         </a>
+
 
         <a href="https://www.instagram.com/doubledragontattooomaha/"
           target="_blank" rel="noopener noreferrer">
+
           <img src="Images/instagram/eric_sheep.jpeg"
             alt="Eric wolf in sheeps clothing">
+
         </a>
+
 
         <a href="https://www.instagram.com/doubledragontattooomaha/"
           target="_blank" rel="noopener noreferrer">
+
           <img src="Images/instagram/eric_mask.jpeg"
             alt="Eric Mask">
+
         </a>
+
 
         <a href="https://www.instagram.com/doubledragontattooomaha/"
           target="_blank" rel="noopener noreferrer">
+
           <img src="Images/instagram/eric_dog.jpeg"
             alt="Eric Doberman">
+
         </a>
-                 <a href="https://www.instagram.com/doubledragontattooomaha/"
+
+
+        <a href="https://www.instagram.com/doubledragontattooomaha/"
           target="_blank" rel="noopener noreferrer">
+
           <img src="Images/instagram/chris_mask.jpeg"
             alt="Martini Mask">
+
         </a>
-                          <a href="https://www.instagram.com/doubledragontattooomaha/"
+
+
+        <a href="https://www.instagram.com/doubledragontattooomaha/"
           target="_blank" rel="noopener noreferrer">
+
           <img src="Images/instagram/eric_wolf.jpeg"
             alt="Eric Black and gray">
+
         </a>
 
-            <a href="https://www.instagram.com/doubledragontattooomaha/"
+
+        <a href="https://www.instagram.com/doubledragontattooomaha/"
           target="_blank" rel="noopener noreferrer">
+
           <img src="Images/instagram/bear.jpeg"
             alt="Scott Pauls Bear">
+
         </a>
 
+
       </div>
+
     </div>
 
   </div>
+
 </section>
-   
+
+
 <!-- ========================================
      EVENTS AND SHOP
 ======================================== -->
@@ -1493,15 +1861,20 @@ body.logo-settling:not(.scrolled) .site-logo {
     More from Double Dragon
   </p>
 
+
   <div class="extras-grid">
+
 
     <article class="extras-card">
 
       <a href="events.html">
+
         <img src="Images/events/events-cover.png"
              alt="Double Dragon Tattoo events"
              loading="lazy">
+
       </a>
+
 
       <div class="extras-copy">
 
@@ -1520,13 +1893,17 @@ body.logo-settling:not(.scrolled) .site-logo {
 
     </article>
 
+
     <article class="extras-card">
 
       <a href="shop.html">
+
         <img src="Images/shop/shop-cover.png"
              alt="Double Dragon Tattoo merchandise"
              loading="lazy">
+
       </a>
+
 
       <div class="extras-copy">
 
@@ -1545,9 +1922,11 @@ body.logo-settling:not(.scrolled) .site-logo {
 
     </article>
 
+
   </div>
 
 </section>
+
 
 <!-- ========================================
      LOCATION
@@ -1559,22 +1938,32 @@ body.logo-settling:not(.scrolled) .site-logo {
 
   <h2>Location</h2>
 
+
   <div class="location-grid">
+
 
     <div class="location-copy">
 
       <p class="location-address">
         📍
+
         <a href="https://www.google.com/maps/search/?api=1&query=711+N+120th+St+Omaha+NE+68154"
            target="_blank"
            rel="noopener noreferrer">
+
           711 N. 120th St., Omaha, NE 68154
+
         </a>
+
       </p>
 
-   <p class="location-walk-ins">
-  <span>✦</span> Walk-ins Welcome <span>✦</span>
-</p>
+
+      <p class="location-walk-ins">
+
+        <span>✦</span> Walk-ins Welcome <span>✦</span>
+
+      </p>
+
 
       <div class="location-hours">
 
@@ -1592,21 +1981,31 @@ body.logo-settling:not(.scrolled) .site-logo {
 
       </div>
 
+
       <p class="location-phone">
         ☎
+
         <a href="tel:+14024037554">
+
           (402) 403-7554
+
         </a>
+
       </p>
+
 
       <a href="https://www.google.com/maps/search/?api=1&query=711+N+120th+St+Omaha+NE+68154"
          target="_blank"
          rel="noopener noreferrer"
          class="location-button">
+
         Open in Google Maps
+
       </a>
 
+
     </div>
+
 
     <iframe
       class="location-map"
@@ -1614,7 +2013,9 @@ body.logo-settling:not(.scrolled) .site-logo {
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
       title="Map to Double Dragon Tattoo">
+
     </iframe>
+
 
   </div>
 
@@ -1624,18 +2025,18 @@ body.logo-settling:not(.scrolled) .site-logo {
 </main>
 
 
-
 <!-- ========================================
      JAVASCRIPT
 ======================================== -->
+
 <script>
 
 
 /* ========================================
    INTRO ANIMATION
 ======================================== */
-document.addEventListener("DOMContentLoaded", () => {
 
+document.addEventListener("DOMContentLoaded", () => {
 
   const body = document.body;
   const blackout = document.querySelector(".blackout");
@@ -1643,7 +2044,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Finish the intro safely, even if an animation
   // or another script encounters a problem.
+
   function finishIntro() {
+
     body.classList.add(
       "logo-settling",
       "hero-live",
@@ -1651,201 +2054,209 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav-live"
     );
 
-
     body.classList.remove("intro-running");
-
 
     if (blackout) {
       blackout.remove();
     }
+
   }
 
 
   // If someone opens a direct section link,
   // skip the intro animation.
+
   if (window.location.hash) {
+
     finishIntro();
 
-
     setTimeout(() => {
+
       const target = document.querySelector(
         window.location.hash
       );
 
-
       if (target) {
         target.scrollIntoView();
       }
+
     }, 50);
 
-
     return;
+
   }
 
 
   // Start at the top of the homepage.
+
   window.scrollTo(0, 0);
 
 
   // Logo moves from the center to the top.
+
   setTimeout(() => {
     body.classList.add("logo-settling");
   }, 650);
 
 
   // Reveal the background photograph.
+
   setTimeout(() => {
     body.classList.add("hero-live");
   }, 1650);
 
 
   // Brighten the hero photograph.
+
   setTimeout(() => {
     body.classList.add("hero-bright");
   }, 2050);
 
 
-  // Reveal navigation and vintage lettering.
+  // Reveal navigation and walk-in sign.
+
   setTimeout(() => {
+
     body.classList.add("nav-live");
     body.classList.remove("intro-running");
+
   }, 2600);
 
 
   // Remove the black overlay.
+
   setTimeout(() => {
+
     if (blackout) {
       blackout.remove();
     }
+
   }, 3100);
 
 
   // Backup in case the intro does not complete.
+
   setTimeout(finishIntro, 5000);
 
-
 });
-
-
 
 
 /* ========================================
    SCROLL LOGO SHRINK
 ======================================== */
-function updateScrollState() {
-  if (window.scrollY > 80) {
-    document.body.classList.add("scrolled");
-  } else {
-    document.body.classList.remove("scrolled");
-  }
-}
 
+function updateScrollState() {
+
+  if (window.scrollY > 80) {
+
+    document.body.classList.add("scrolled");
+
+  } else {
+
+    document.body.classList.remove("scrolled");
+
+  }
+
+}
 
 window.addEventListener("scroll", updateScrollState);
 window.addEventListener("load", updateScrollState);
 
 
-
-
 /* ========================================
    NAVIGATION MENU
 ======================================== */
+
 const menuToggle = document.querySelector(".menu-toggle");
 const menuBackdrop = document.querySelector(".menu-backdrop");
 const menuLinks = document.querySelectorAll(".pull-menu a");
 
 
 function closeMenu() {
-  document.body.classList.remove("menu-open");
 
+  document.body.classList.remove("menu-open");
 
   if (menuToggle) {
     menuToggle.setAttribute("aria-expanded", "false");
   }
+
 }
 
 
 if (menuToggle) {
-  menuToggle.addEventListener("click", () => {
 
+  menuToggle.addEventListener("click", () => {
 
     const isOpen = document.body.classList.toggle(
       "menu-open"
     );
-
 
     menuToggle.setAttribute(
       "aria-expanded",
       isOpen ? "true" : "false"
     );
 
-
   });
+
 }
 
 
 if (menuBackdrop) {
+
   menuBackdrop.addEventListener("click", closeMenu);
+
 }
 
 
 menuLinks.forEach(link => {
+
   link.addEventListener("click", closeMenu);
+
 });
 
 
 // Allow Escape to close the menu.
+
 document.addEventListener("keydown", event => {
+
   if (event.key === "Escape") {
     closeMenu();
   }
+
 });
-
-
 
 
 /* ========================================
    ABOUT SLIDESHOW
 ======================================== */
+
 const aboutSlides = document.querySelectorAll(
   ".about-slide"
 );
-
 
 let aboutSlideIndex = 0;
 
 
 if (aboutSlides.length > 1) {
 
-
   setInterval(() => {
-
 
     aboutSlides[aboutSlideIndex].classList.remove(
       "active"
     );
 
-
     aboutSlideIndex =
       (aboutSlideIndex + 1) % aboutSlides.length;
-
 
     aboutSlides[aboutSlideIndex].classList.add(
       "active"
     );
 
-
   }, 3000);
-
 
 }
 
 
-
-
-/* ========================================
-   ARTISTS CAROUSEL
-======================================== */
 /* ========================================
    INFINITE ARTISTS CAROUSEL
 ======================================== */
@@ -1855,29 +2266,39 @@ const artistNext = document.querySelector(".artist-next");
 const artistPrev = document.querySelector(".artist-prev");
 const artistWindow = document.querySelector(".artist-window");
 
+
 if (artistTrack && artistTrack.children.length > 1) {
 
   let artistMoving = false;
 
+
   function getArtistStep() {
+
     const card = artistTrack.firstElementChild;
+
     const gap = parseFloat(
       getComputedStyle(artistTrack).columnGap
     ) || 0;
 
     return card.getBoundingClientRect().width + gap;
+
   }
 
+
   function nextArtist() {
+
     if (artistMoving || window.innerWidth <= 760) return;
 
     artistMoving = true;
 
     artistTrack.style.transition = "transform .65s ease";
+
     artistTrack.style.transform =
       `translateX(-${getArtistStep()}px)`;
 
+
     setTimeout(() => {
+
       artistTrack.style.transition = "none";
 
       artistTrack.appendChild(
@@ -1885,11 +2306,16 @@ if (artistTrack && artistTrack.children.length > 1) {
       );
 
       artistTrack.style.transform = "translateX(0)";
+
       artistMoving = false;
+
     }, 650);
+
   }
 
+
   function prevArtist() {
+
     if (artistMoving || window.innerWidth <= 760) return;
 
     artistMoving = true;
@@ -1908,29 +2334,44 @@ if (artistTrack && artistTrack.children.length > 1) {
     artistTrack.style.transition = "transform .65s ease";
     artistTrack.style.transform = "translateX(0)";
 
+
     setTimeout(() => {
+
       artistMoving = false;
+
     }, 650);
+
   }
+
 
   if (artistNext) {
+
     artistNext.addEventListener("click", nextArtist);
+
   }
 
+
   if (artistPrev) {
+
     artistPrev.addEventListener("click", prevArtist);
+
   }
 
 }
+
 
 /* ========================================
    SCROLL RESTORATION
 ======================================== */
+
 if ("scrollRestoration" in history) {
+
   history.scrollRestoration = "manual";
+
 }
 
 
 </script>
+
 </body>
 </html>
