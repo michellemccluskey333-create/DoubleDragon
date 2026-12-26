@@ -2486,7 +2486,7 @@ if (artistTrack && artistTrack.children.length > 1) {
 
   function nextArtist() {
 
-    if (artistMoving || window.innerWidth <= 760) return;
+    if (artistMoving || window.innerWidth <= 640) return;
 
     artistMoving = true;
 
@@ -2515,7 +2515,7 @@ if (artistTrack && artistTrack.children.length > 1) {
 
   function prevArtist() {
 
-    if (artistMoving || window.innerWidth <= 760) return;
+    if (artistMoving || window.innerWidth <= 649) return;
 
     artistMoving = true;
 
@@ -2557,7 +2557,29 @@ if (artistTrack && artistTrack.children.length > 1) {
   }
 
 }
+/* Automatic artist rotation */
 
+setInterval(() => {
+
+  const carousel = artistTrack.closest(".artist-carousel");
+
+  const rect = carousel.getBoundingClientRect();
+
+  const isVisible =
+    rect.top < window.innerHeight &&
+    rect.bottom > 0;
+
+  if (
+    isVisible &&
+    !document.hidden &&
+    !carousel.matches(":hover") &&
+    !carousel.contains(document.activeElement) &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    nextArtist();
+  }
+
+}, 4000);
 
 /* ========================================
    SCROLL RESTORATION
