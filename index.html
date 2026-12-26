@@ -1425,16 +1425,29 @@ body.logo-settling:not(.scrolled) .site-logo {
 
 }
 
-   /* ========================================
-   HERO AND WALK-IN INTRO REFINEMENTS
+/* ========================================
+   FULL-BLEED HERO AND COMBINED BOOKING SIGN
 ======================================== */
 
 .hero {
-  min-height: max(440px, 80vh);
-  min-height: max(440px, 80svh);
+  min-height: max(650px, 100vh);
+  min-height: max(650px, 100svh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(345px, 53vh) 5vw 64px;
+  padding: max(345px, 53svh) 5vw 64px;
 }
 
-/* Smooth transition from hero to black */
+/* Larger background tattoo photograph */
+
+.hero-img {
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.04);
+}
+
+/* Smooth fade into black */
 
 .hero::after {
   content: "";
@@ -1443,14 +1456,14 @@ body.logo-settling:not(.scrolled) .site-logo {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 18%;
+  height: 25%;
   background: linear-gradient(
     to bottom, transparent, #000
   );
   pointer-events: none;
 }
 
-/* Larger logo */
+/* Animated logo */
 
 body.logo-settling:not(.scrolled) .site-logo {
   top: clamp(36px, 7vh, 86px);
@@ -1459,28 +1472,115 @@ body.logo-settling:not(.scrolled) .site-logo {
   transform: translate(-50%, 0);
 }
 
+/* Hero content positioning */
+
 .hero-text {
-  bottom: 16%;
-}
-
-/* Refined walk-in introduction */
-
-.walk-in-intro {
-  padding: 12px 7vw 42px;
-  background: #000;
-  border-top: 0;
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: min(100%, 940px);
+  max-width: 940px;
+  margin: 0 auto;
   text-align: center;
+  transform: translateY(14px);
 }
 
-.walk-in-intro p {
-  max-width: 760px;
-  margin: 0 auto 24px;
+body.nav-live .hero-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Combined neon booking button */
+
+.hero-booking-sign {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 28px 14px;
+  border: 1px solid #ff493d;
+  border-radius: 2px;
+  background: rgba(0,0,0,.78);
+  color: var(--cream);
+  text-decoration: none;
+  box-shadow:
+    0 0 6px rgba(255,59,47,.9),
+    0 0 18px rgba(255,59,47,.55),
+    0 0 36px rgba(255,59,47,.25);
+  transition: background .25s ease, box-shadow .25s ease;
+}
+
+.hero-booking-sign:hover,
+.hero-booking-sign:focus-visible {
+  background: rgba(30,10,8,.94);
+  box-shadow:
+    0 0 9px rgba(255,59,47,.95),
+    0 0 24px rgba(255,59,47,.65);
+}
+
+.hero-booking-sign:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+/* Walk-ins Welcome lettering */
+
+.hero-walk-in-title {
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: .045em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* Book Now lettering */
+
+.hero-book-now {
+  display: inline-block;
+  padding: 3px 8px 5px;
+  border-bottom: 1px solid var(--red-border);
+  font-family: Arial, sans-serif;
+  font-size: clamp(.78rem, 1.25vw, 1rem);
+  font-weight: 600;
+  letter-spacing: .17em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* Introductory paragraph */
+
+.hero-intro {
+  max-width: 800px;
+  margin: 24px auto 0;
   color: #e8d9a4;
   font-family: "Raleway", Arial, sans-serif;
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-size: clamp(.95rem, 1.2vw, 1.125rem);
   font-weight: 400;
-  letter-spacing: 0.025em;
-  line-height: 1.7;
+  letter-spacing: .025em;
+  line-height: 1.65;
+  text-shadow: 0 1px 7px rgba(0,0,0,.9);
+}
+
+/* Tablet adjustments */
+
+@media (min-width: 641px) and (max-width: 1050px) {
+
+  body.logo-settling:not(.scrolled) .site-logo {
+    width: min(65vw, 580px, 56vh);
+    width: min(65vw, 580px, 56svh);
+  }
+
+  .hero {
+    padding-top: max(345px, 51vh);
+    padding-top: max(345px, 51svh);
+  }
+
 }
 
 /* Mobile adjustments */
@@ -1488,8 +1588,10 @@ body.logo-settling:not(.scrolled) .site-logo {
 @media (max-width: 640px) {
 
   .hero {
-    min-height: max(450px, 76vh);
-    min-height: max(450px, 76svh);
+    min-height: max(670px, 100vh);
+    min-height: max(670px, 100svh);
+    padding: max(330px, 44vh) 22px 48px;
+    padding: max(330px, 44svh) 22px 48px;
   }
 
   body.logo-settling:not(.scrolled) .site-logo,
@@ -1500,19 +1602,25 @@ body.logo-settling:not(.scrolled) .site-logo {
     transform: translate(-50%, 0);
   }
 
-  .hero-text {
-    bottom: 15%;
+  .hero-booking-sign {
+    padding: 12px 18px 14px;
+    gap: 6px;
   }
 
-  .walk-in-intro {
-    padding: 10px 24px 34px;
+  .hero-walk-in-title {
+    font-size: clamp(1.5rem, 6vw, 1.85rem);
   }
 
-  .walk-in-intro p {
-    margin-bottom: 22px;
+  .hero-book-now {
+    font-size: .82rem;
+    letter-spacing: .14em;
+  }
+
+  .hero-intro {
+    margin-top: 20px;
     font-size: 1rem;
-    letter-spacing: 0.02em;
-    line-height: 1.65;
+    letter-spacing: .02em;
+    line-height: 1.6;
   }
 
 }
@@ -1599,10 +1707,12 @@ body.logo-settling:not(.scrolled) .site-logo {
 
 
 <!-- ========================================
-     HERO
+     FULL-BLEED HERO
 ======================================== -->
 
 <section class="hero">
+
+  <!-- Background tattoo photograph -->
 
   <div class="hero-media" aria-hidden="true">
 
@@ -1615,41 +1725,39 @@ body.logo-settling:not(.scrolled) .site-logo {
   </div>
 
 
-  <!-- Neon walk-in message -->
-
   <div class="hero-text">
 
-    <span class="walk-in-label">Walk-ins Welcome</span>
+    <!-- Combined neon booking button -->
+
+    <a href="https://www.instagram.com/doubledragontattooomaha/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="hero-booking-sign"
+       aria-label="Book a tattoo appointment at Double Dragon Tattoo">
+
+      <span class="hero-walk-in-title">
+        Walk-ins Welcome
+      </span>
+
+      <span class="hero-book-now">
+        Book Now
+      </span>
+
+    </a>
+
+
+    <!-- Walk-in introduction -->
+
+    <p class="hero-intro">
+
+      Looking for walk-in tattoos near me? Our Omaha tattooers
+      can usually accommodate small or simple designs the same day.
+      Have something planned or just feel like getting tattooed?
+      Stop in and see us!
+
+    </p>
 
   </div>
-
-</section>
-
-
-<!-- ========================================
-     NEW WALK-IN INTRO AND APPOINTMENT REQUEST
-======================================== -->
-
-<section class="walk-in-intro"
-  aria-label="Walk-in tattoos and appointments">
-
-<p>
-  Looking for walk-in tattoos near me? Our Omaha tattooers
-  can usually accommodate small or simple designs the same day.
-  Have something planned or just feel like getting tattooed?
-  Stop in and see us!
-</p>
-
-  <!-- Replace Instagram URL with Tally form URL -->
-
-  <a href="https://www.instagram.com/doubledragontattooomaha/"
-     target="_blank"
-     rel="noopener noreferrer"
-     class="appointment-btn">
-
-    Request an Appointment
-
-  </a>
 
 </section>
 
