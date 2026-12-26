@@ -1425,6 +1425,97 @@ body.logo-settling:not(.scrolled) .site-logo {
 
 }
 
+   /* ========================================
+   HERO AND WALK-IN INTRO REFINEMENTS
+======================================== */
+
+.hero {
+  min-height: max(440px, 80vh);
+  min-height: max(440px, 80svh);
+}
+
+/* Smooth transition from hero to black */
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18%;
+  background: linear-gradient(
+    to bottom, transparent, #000
+  );
+  pointer-events: none;
+}
+
+/* Larger logo */
+
+body.logo-settling:not(.scrolled) .site-logo {
+  top: clamp(36px, 7vh, 86px);
+  width: min(48vw, 680px, 61vh);
+  width: min(48vw, 680px, 61svh);
+  transform: translate(-50%, 0);
+}
+
+.hero-text {
+  bottom: 16%;
+}
+
+/* Refined walk-in introduction */
+
+.walk-in-intro {
+  padding: 12px 7vw 42px;
+  background: #000;
+  border-top: 0;
+  text-align: center;
+}
+
+.walk-in-intro p {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  color: #e8d9a4;
+  font-family: "Raleway", Arial, sans-serif;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 1.7;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 640px) {
+
+  .hero {
+    min-height: max(450px, 76vh);
+    min-height: max(450px, 76svh);
+  }
+
+  body.logo-settling:not(.scrolled) .site-logo,
+  body.logo-settling.scrolled .site-logo {
+    top: 80px;
+    width: min(82vw, 350px, 54vh);
+    width: min(82vw, 350px, 54svh);
+    transform: translate(-50%, 0);
+  }
+
+  .hero-text {
+    bottom: 15%;
+  }
+
+  .walk-in-intro {
+    padding: 10px 24px 34px;
+  }
+
+  .walk-in-intro p {
+    margin-bottom: 22px;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    line-height: 1.65;
+  }
+
+}
 </style>
 </head>
 
@@ -1542,14 +1633,14 @@ body.logo-settling:not(.scrolled) .site-logo {
 <section class="walk-in-intro"
   aria-label="Walk-in tattoos and appointments">
 
-  <p>
-    Looking for walk-in tattoos near me? At Double Dragon Tattoo in Omaha,
-    our tattooers can usually accommodate small or simple designs the same day.
-    Whether you have something planned or just feel like getting tattooed,
-    stop in and see us!
-  </p>
+<p>
+  Looking for walk-in tattoos near me? Our Omaha tattooers
+  can usually accommodate small or simple designs the same day.
+  Have something planned or just feel like getting tattooed?
+  Stop in and see us!
+</p>
 
-  <!-- Replace Instagram URL with Tally form URL when ready -->
+  <!-- Replace Instagram URL with Tally form URL -->
 
   <a href="https://www.instagram.com/doubledragontattooomaha/"
      target="_blank"
