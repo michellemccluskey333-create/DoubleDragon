@@ -1624,6 +1624,273 @@ body.nav-live .hero-text {
   }
 
 }
+   /* ========================================
+   HOMEPAGE EVENTS AND GUEST TATTOOERS
+   Traditional Flash Layout
+======================================== */
+
+.home-guest-section {
+  padding: clamp(55px, 7vw, 100px) 6vw;
+  background: #000;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  scroll-margin-top: 110px;
+}
+
+.home-guest-section > h2 {
+  margin: 0 0 18px;
+  color: #df332b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3.6vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.home-guest-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 260px;
+  margin: 0 auto 36px;
+}
+
+.home-guest-divider::before,
+.home-guest-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.home-guest-divider span {
+  display: block;
+  width: 9px;
+  height: 9px;
+  background: var(--cream);
+  transform: rotate(45deg);
+}
+
+
+/* Three-column desktop layout */
+
+.home-guest-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.45fr)
+    minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 44px);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+
+/* Traditional tattoo flash */
+
+.home-guest-flash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-guest-flash img {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: contain;
+}
+
+.home-flash-panther {
+  grid-column: 1;
+}
+
+.home-flash-snake {
+  grid-column: 3;
+}
+
+
+/* Center announcement card */
+
+.home-guest-card {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--line);
+  background: #050505;
+  transition: border-color .25s ease,
+              box-shadow .25s ease;
+}
+
+.home-guest-card:hover {
+  border-color: rgba(238, 204, 80, .42);
+}
+
+.home-guest-card .section-kicker {
+  margin: 0 0 18px;
+  font-size: .75rem;
+  letter-spacing: .16em;
+  text-align: center;
+}
+
+
+/* Clickable event poster */
+
+.home-event-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 370px;
+  margin: 0 auto 24px;
+  overflow: hidden;
+  background: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.home-event-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: filter .25s ease;
+}
+
+.home-event-poster:hover img {
+  filter: brightness(1.12);
+}
+
+.home-event-poster:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 5px;
+}
+
+
+/* BOOKED stamp */
+
+.home-event-booked {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  width: 78%;
+  padding: 8px 12px;
+  border: 3px solid #ff5148;
+  border-radius: 3px;
+  background: rgba(20, 5, 5, .9);
+  color: #ff5148;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1rem, 2.3vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: .1em;
+  line-height: 1.2;
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  pointer-events: none;
+}
+
+
+/* Event information */
+
+.home-guest-card h3 {
+  margin: 0 0 12px;
+  color: #df332b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.home-event-date {
+  margin: 0 0 26px;
+  color: var(--cream);
+  font-family: Arial, sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.home-no-event p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+
+
+/* View All Events button */
+
+.home-guest-card .extras-button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 15px 26px;
+}
+
+
+/* Ensure hidden elements stay hidden */
+
+.home-guest-section [hidden] {
+  display: none !important;
+}
+
+
+/* ========================================
+   MOBILE FEATURED EVENT
+======================================== */
+
+@media (max-width: 760px) {
+
+  .home-guest-section {
+    padding: 55px 22px;
+  }
+
+  .home-guest-section > h2 {
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
+  }
+
+  .home-guest-divider {
+    margin-bottom: 24px;
+  }
+
+  .home-guest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 480px;
+  }
+
+  .home-flash-panther {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .home-flash-snake {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-guest-flash img {
+    max-width: 185px;
+  }
+
+  .home-guest-card {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 24px;
+  }
+
+  .home-event-poster {
+    max-width: 340px;
+  }
+
+  .home-event-booked {
+    font-size: 1.5rem;
+  }
+
+}
 </style>
 </head>
 
@@ -1677,7 +1944,6 @@ body.nav-live .hero-text {
         <a href="#about">About</a>
         <a href="#tattooers">Tattooers</a>
         <a href="events.html">Events</a>
-        <a href="shop.html">Shop</a>
         <a href="#instagram">Instagram</a>
         <a href="#location">Location</a>
 
@@ -2049,83 +2315,108 @@ body.nav-live .hero-text {
 
 </section>
 
-
 <!-- ========================================
-     EVENTS AND SHOP
+     EVENTS AND GUEST TATTOOERS
 ======================================== -->
 
-<section class="extras-section">
+<section class="home-guest-section" id="events">
 
-  <p class="section-kicker">
-    More from Double Dragon
-  </p>
+  <h2>Events &amp; Guest Tattooers</h2>
+
+  <div class="home-guest-divider" aria-hidden="true">
+    <span></span>
+  </div>
+
+  <div class="home-guest-grid">
+
+    <!-- Panther flash -->
+
+    <div class="home-guest-flash home-flash-panther">
+
+      <img src="Images/events/events-cover.png"
+           alt=""
+           loading="lazy">
+
+    </div>
 
 
-  <div class="extras-grid">
+    <!-- Featured event -->
 
+    <article class="home-guest-card">
 
-    <article class="extras-card">
+      <div id="home-featured-event" hidden>
 
-      <a href="events.html">
-
-        <img src="Images/events/events-cover.png"
-             alt="Double Dragon Tattoo events"
-             loading="lazy">
-
-      </a>
-
-
-      <div class="extras-copy">
-
-        <h2>Events</h2>
-
-        <p>
-          Upcoming flash days, special events
-          and past gatherings at Double Dragon.
+        <p class="section-kicker"
+           id="home-event-kicker">
+          Upcoming Guest Artist
         </p>
 
-        <a href="events.html" class="extras-button">
-          View Events
+        <a id="home-event-poster"
+           class="home-event-poster"
+           href="events.html"
+           hidden>
+
+          <img id="home-event-image"
+               alt=""
+               loading="lazy">
+
+          <span id="home-event-booked"
+                class="home-event-booked"
+                hidden>
+            Booked
+          </span>
+
         </a>
 
+        <h3 id="home-event-title"></h3>
+
+        <p id="home-event-date"
+           class="home-event-date">
+        </p>
+
       </div>
+
+
+      <!-- Display when no event is scheduled -->
+
+      <div id="home-no-event"
+           class="home-no-event">
+
+        <h3>More Good Things to Come</h3>
+
+        <p>
+          Stay tuned for upcoming guest tattooers,
+          flash days and special events at Double Dragon.
+        </p>
+
+      </div>
+
+
+      <!-- Always display the Events page link -->
+
+      <a href="events.html"
+         class="extras-button">
+        View All Events
+      </a>
 
     </article>
 
 
-    <article class="extras-card">
+    <!-- Snake flash -->
 
-      <a href="shop.html">
+    <div class="home-guest-flash home-flash-snake">
 
-        <img src="Images/shop/shop-cover.png"
-             alt="Double Dragon Tattoo merchandise"
-             loading="lazy">
+      <img src="Images/shop/shop-cover.png"
+           alt=""
+           loading="lazy">
 
-      </a>
-
-
-      <div class="extras-copy">
-
-        <h2>Shop</h2>
-
-        <p>
-          Double Dragon merchandise,
-          apparel and artwork.
-        </p>
-
-        <a href="shop.html" class="extras-button">
-          View Shop
-        </a>
-
-      </div>
-
-    </article>
-
+    </div>
 
   </div>
 
 </section>
 
+<script src="events-data.js"></script>
 
 <!-- ========================================
      LOCATION
