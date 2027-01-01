@@ -255,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "home-event-kicker"
       ).textContent =
         event.type === "Guest Artist"
-          ? "Upcoming Guest Artist"
+         ? "Featured Guest Artist"
           : event.type || "Upcoming Event";
 
       document.getElementById(
