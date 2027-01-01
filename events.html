@@ -270,8 +270,6 @@
       color: var(--gold);
     }
 
-    /* Consistent poster dimensions */
-
     .event-card .poster-button {
       position: relative;
       width: 100%;
@@ -383,7 +381,7 @@
 
 
     /* ========================================
-       IMAGE LIGHTBOX
+       IMAGE LIGHTBOX & GUEST ARTIST BIO
     ======================================== */
 
     .lightbox {
@@ -402,16 +400,98 @@
     }
 
     .lightbox[open] {
+      display: block;
+    }
+
+    .lightbox-layout {
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 100%;
+      min-height: 100%;
+      margin: 0 auto;
     }
 
     .lightbox img {
-      max-width: 92vw;
-      max-height: 88dvh;
+      max-width: 100%;
+      max-height: calc(100dvh - 80px);
       object-fit: contain;
       margin: auto;
+    }
+
+    /* Guest artist information beside the clean poster */
+
+    .lightbox.has-details .lightbox-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 42px;
+      max-width: 1250px;
+    }
+
+    .lightbox-details[hidden],
+    .lightbox-details [hidden] {
+      display: none;
+    }
+
+    .lightbox-details {
+      min-width: 0;
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .lightbox-details .section-kicker {
+      margin-bottom: 8px;
+    }
+
+    .lightbox-details h2 {
+      color: var(--red);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(27px, 4vw, 42px);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-details .event-date {
+      margin-bottom: 22px;
+    }
+
+    .lightbox-bio {
+      color: var(--gold);
+      font-size: 16px;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .lightbox-details .outline-button {
+      text-transform: none;
+      letter-spacing: 1px;
+      line-height: 1.5;
+    }
+
+    /* Mobile lightbox layout */
+
+    @media (max-width: 760px) {
+
+      .lightbox {
+        padding: 60px 16px 22px;
+      }
+
+      .lightbox.has-details .lightbox-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        min-height: 0;
+        align-content: start;
+      }
+
+      .lightbox.has-details img {
+        max-height: 72dvh;
+      }
+
+      .lightbox-details {
+        padding: 22px;
+      }
+
     }
 
     .lightbox-close {
@@ -629,9 +709,11 @@
   <header class="events-header">
 
     <a href="index.html">
+
       <img src="Images/Double Dragon Tattoo Logo.png"
            alt="Double Dragon Tattoo"
            class="header-logo" />
+
     </a>
 
     <nav class="page-nav" aria-label="Main navigation">
@@ -741,7 +823,7 @@
 
 
   <!-- ========================================
-       LIGHTBOX
+       LIGHTBOX & GUEST ARTIST INFORMATION
   ========================================= -->
 
   <dialog id="lightbox"
@@ -755,7 +837,31 @@
       &times;
     </button>
 
-    <img id="lightbox-image" alt="" />
+    <div id="lightbox-layout" class="lightbox-layout">
+
+      <img id="lightbox-image" alt="" />
+
+      <div id="lightbox-details"
+           class="lightbox-details"
+           hidden>
+
+        <p id="lightbox-type" class="section-kicker"></p>
+
+        <h2 id="lightbox-title"></h2>
+
+        <p id="lightbox-date" class="event-date"></p>
+
+        <p id="lightbox-bio" class="lightbox-bio"></p>
+
+        <a id="lightbox-link"
+           class="outline-button"
+           target="_blank"
+           rel="noopener noreferrer"
+           hidden></a>
+
+      </div>
+
+    </div>
 
   </dialog>
 
@@ -777,6 +883,14 @@
 
        To remove the stamp, use booked: false.
 
+       TO ADD A BIOGRAPHY:
+
+       Add bio to the event to display additional
+       information when the announcement is clicked.
+
+       Optional detailLinkText customizes the
+       Instagram or website button.
+
        Events automatically move into the
        archive after their end date.
 
@@ -785,144 +899,177 @@
 
     const events = [
 
-      // =====================================
-      // DEFAULT DISPLAY - DO NOT DELETE
-      // =====================================
+  // =====================================
+  // DEFAULT DISPLAY - DO NOT DELETE
+  // =====================================
 
-      {
-        placeholder: true,
-        title: "Don't Miss Out!",
-        type: "What's Happening",
-        date: "",
-        endDate: "",
-        displayDate: "Stay Tuned",
-        image: "Images/events/shoulda.jpeg",
-        description: "Flash days, guest artists, special events and more. Follow us on Instagram to see what's happening at Double Dragon.",
-        link: "https://www.instagram.com/doubledragontattooomaha/",
-        linkText: "Follow Us on Instagram"
-      },
-
-
-      // =====================================
-      // UPCOMING EVENT TEMPLATE
-      // Copy and update for each new event.
-      // =====================================
-
-      {
-        enabled: false,
-        title: "Upcoming Event Title",
-        type: "Flash Day",
-        date: "",
-        endDate: "",
-        displayDate: "Event Date and Time",
-        image: "Images/events/shoulda.jpeg",
-        description: "Event details go here.",
-        link: "https://www.instagram.com/doubledragontattooomaha/",
-        linkText: "Event Details"
-      },
+  {
+    placeholder: true,
+    title: "Don't Miss Out!",
+    type: "What's Happening",
+    date: "",
+    endDate: "",
+    displayDate: "Stay Tuned",
+    image: "Images/events/shoulda.jpeg",
+    description: "Flash days, guest artists, special events and more. Follow us on Instagram to see what's happening at Double Dragon.",
+    link: "https://www.instagram.com/doubledragontattooomaha/",
+    linkText: "Follow Us on Instagram"
+  },
 
 
-      // =====================================
-      // SHOP ANNOUNCEMENT TEMPLATE
-      // Copy and update for each announcement.
-      // =====================================
+  // =====================================
+  // UPCOMING EVENT TEMPLATE
+  // Copy and update for each new event.
+  // =====================================
 
-      {
-        enabled: false,
-        title: "Announcement Title",
-        type: "Shop Announcement",
-        date: "",
-        endDate: "",
-        displayDate: "Shop News",
-        image: "Images/events/shoulda.jpeg",
-        description: "Announcement details go here.",
-        link: "https://www.instagram.com/doubledragontattooomaha/",
-        linkText: "Learn More"
-      },
-
-
-      // =====================================
-      // UPCOMING GUEST ARTIST - J. RANNO
-      // =====================================
-
-     {
-  enabled: true,
-  title: "J. Ranno",
-  type: "Guest Artist",
-  date: "2027-01-17",
-  endDate: "2027-01-20",
-  displayDate: "January 17–20, 2027",
-  image: "Images/events/J-Ranno-Guest-Spot.png",
-  description: "Guest tattooer J. Ranno will be visiting Double Dragon Tattoo. His guest spot is fully booked, but you can check out more of his work on Instagram.",
-  instagram: "https://www.instagram.com/j_ranno/",
-  linkText: "View @j_ranno on Instagram",
-  booked: true
-},
+  {
+    enabled: false,
+    title: "Upcoming Event Title",
+    type: "Flash Day",
+    date: "",
+    endDate: "",
+    displayDate: "Event Date and Time",
+    image: "Images/events/shoulda.jpeg",
+    description: "Event details go here.",
+    link: "https://www.instagram.com/doubledragontattooomaha/",
+    linkText: "Event Details"
+  },
 
 
-      // =====================================
-      // PAST EVENTS
-      // =====================================
+  // =====================================
+  // SHOP ANNOUNCEMENT TEMPLATE
+  // =====================================
 
-      {
-        enabled: true,
-        title: "Welcome Asa Larson!",
-        type: "New Tattooer",
-        date: "2026-12-01",
-        endDate: "2026-12-31",
-        displayDate: "Joined December 1, 2026",
-        image: "Images/events/Asa_Announcement.png",
-        description: "We're excited to welcome Asa Larson to the Double Dragon crew! Check out his work and give him a follow.",
-        link: "https://www.instagram.com/asa_tattoos/",
-        linkText: "View Asa's Work"
-      },
-
-      {
-        title: "Steve Gatrost",
-        type: "Guest Artist",
-        date: "2026-11-20",
-        endDate: "2026-11-22",
-        displayDate: "November 20–22, 2026",
-        image: "Images/events/Steve_Gatrost_Announcement.png",
-        description: "Double Dragon Tattoo welcomed guest artist Steve Gatrost for three days of tattooing in November.",
-        instagram: "https://www.instagram.com/stevegatrost/",
-        archive: true
-      },
-
-      {
-        title: "Friday the 13th",
-        type: "Flash Day",
-        date: "2026-11-13",
-        endDate: "2026-11-13",
-        displayDate: "November 13, 2026",
-        image: "Images/events/friday13_11-2026.jpeg",
-        description: "Friday the 13th flash tattoos starting at $13."
-      },
-
-      {
-        title: "Annual Halloween Bash",
-        type: "Shop Event",
-        date: "2026-10-24",
-        endDate: "2026-10-24",
-        displayDate: "October 24, 2026",
-        image: "Images/events/halloween_2026.jpeg",
-        description: "Halloween flash, raffles, candy and refreshments."
-      },
-
-      {
-        title: "Kevin Darting",
-        type: "Guest Artist",
-        date: "",
-        endDate: "",
-        displayDate: "September 11–12",
-        image: "Images/events/kevinguest_2026.jpeg",
-        description: "Guest artist Kevin Darting at Double Dragon Tattoo.",
-        archive: true
-      }
-
-    ];
+  {
+    enabled: false,
+    title: "Announcement Title",
+    type: "Shop Announcement",
+    date: "",
+    endDate: "",
+    displayDate: "Shop News",
+    image: "Images/events/shoulda.jpeg",
+    description: "Announcement details go here.",
+    link: "https://www.instagram.com/doubledragontattooomaha/",
+    linkText: "Learn More"
+  },
 
 
+  // =====================================
+  // UPCOMING GUEST ARTIST - J. RANNO
+  // =====================================
+
+  {
+    enabled: true,
+    title: "J. Ranno",
+    type: "Guest Artist",
+    date: "2027-01-17",
+    endDate: "2027-01-20",
+    displayDate: "January 17–20, 2027",
+    image: "Images/events/J-Ranno-Guest-Spot.png",
+
+    description: "Guest tattooer J. Ranno will be visiting Double Dragon Tattoo. His guest spot is fully booked, but you can check out more of his work on Instagram.",
+
+    bio: "J. Ranno is a tattooer and painter based at Absolute Art in Richmond, Virginia, known for blending traditional and Japanese tattoo influences with bold, illustrative twists.",
+
+    instagram: "https://www.instagram.com/j_ranno/",
+    linkText: "View @j_ranno on Instagram",
+    detailLinkText: "Check out his work on Instagram",
+    booked: true
+  },
+
+
+  // =====================================
+  // PAST EVENTS
+  // =====================================
+
+  // ASA LARSON
+
+  {
+    enabled: true,
+    title: "Welcome Asa Larson!",
+    type: "New Tattooer",
+    date: "2026-12-01",
+    endDate: "2026-12-31",
+    displayDate: "Joined December 1, 2026",
+    image: "Images/events/Asa_Announcement.png",
+
+    description: "We're excited to welcome Asa Larson to the Double Dragon crew! Check out his work and give him a follow.",
+
+    link: "https://www.instagram.com/asa_tattoos/",
+    linkText: "View Asa's Work"
+  },
+
+
+  // STEVE GATROST
+
+  {
+    title: "Steve Gatrost",
+    type: "Guest Artist",
+    date: "2026-11-20",
+    endDate: "2026-11-22",
+    displayDate: "November 20–22, 2026",
+    image: "Images/events/Steve_Gatrost_Announcement.png",
+
+    description: "Double Dragon Tattoo welcomed guest artist Steve Gatrost for three days of tattooing in November.",
+
+    bio: "Steve Gatrost is a Louisville-based tattooer and the owner of No Division Tattoo. He specializes in \"weird Japanese\" imagery inspired by Japanese folklore, including baku, kappa, nue, Oiwa, Raijin, ōmukade and kitsune. His work includes bright, colorful tattoos, sleeves, cover-ups, flash and paintings.",
+
+    instagram: "https://www.instagram.com/stevegatrost/",
+    linkText: "View @stevegatrost on Instagram",
+    detailLinkText: "Check out his work on Instagram",
+    archive: true
+  },
+
+
+  // FRIDAY THE 13TH
+
+  {
+    title: "Friday the 13th",
+    type: "Flash Day",
+    date: "2026-11-13",
+    endDate: "2026-11-13",
+    displayDate: "November 13, 2026",
+    image: "Images/events/friday13_11-2026.jpeg",
+
+    description: "Friday the 13th flash tattoos starting at $13."
+  },
+
+
+  // ANNUAL HALLOWEEN BASH
+
+  {
+    title: "Annual Halloween Bash",
+    type: "Shop Event",
+    date: "2026-10-24",
+    endDate: "2026-10-24",
+    displayDate: "October 24, 2026",
+    image: "Images/events/halloween_2026.jpeg",
+
+    description: "Halloween flash, raffles, candy and refreshments."
+  },
+
+
+  // KEVIN DARTING
+
+  {
+    title: "Kevin Darting",
+    type: "Guest Artist",
+    date: "",
+    endDate: "",
+    displayDate: "September 11–12",
+    image: "Images/events/kevinguest_2026.jpeg",
+
+    description: "Guest artist Kevin Darting at Double Dragon Tattoo.",
+
+    bio: "Kevin Darting is an award-winning tattooer based at Arcadia Tattoo in Huntsville, Alabama. He works in a range of styles, including detailed realism, hyperrealistic black and gray, color realism, neo-traditional, new school and American traditional.",
+
+    instagram: "https://www.instagram.com/kevstattoos/",
+    linkText: "View @kevstattoos on Instagram",
+    detailLinkText: "Check out his work on Instagram",
+    archive: true
+  }
+
+];
     /* ========================================
        DATE HANDLING
 
@@ -961,8 +1108,6 @@
     );
 
     events.forEach(event => {
-
-      // Skip disabled templates and placeholder.
 
       if (
         event.enabled === false ||
@@ -1044,8 +1189,7 @@
       button.append(image, zoom);
 
 
-      // Add the BOOKED stamp to the announcement card.
-      // The original image remains unchanged.
+      // Add the BOOKED stamp to upcoming cards only.
 
       if (showBooked && event.booked === true) {
 
@@ -1060,11 +1204,12 @@
       }
 
 
-      // Clicking the poster opens the clean image.
+      // Clicking opens the clean poster and
+      // additional guest artist information.
 
       button.addEventListener("click", () => {
 
-        openLightbox(event.image, image.alt);
+        openLightbox(event, image.alt);
 
       });
 
@@ -1112,6 +1257,7 @@
         const date = document.createElement("p");
 
         date.className = "event-date";
+
         date.textContent =
           event.displayDate || event.date || event.type;
 
@@ -1198,6 +1344,7 @@
         instagramLink.href = event.instagram;
         instagramLink.target = "_blank";
         instagramLink.rel = "noopener noreferrer";
+
         instagramLink.textContent =
           event.linkText || "View on Instagram";
 
@@ -1213,7 +1360,7 @@
 
 
     /* ========================================
-       LIGHTBOX FUNCTIONALITY
+       LIGHTBOX & GUEST ARTIST BIOGRAPHIES
     ======================================== */
 
     const lightbox =
@@ -1225,16 +1372,107 @@
     const closeButton =
       document.getElementById("lightbox-close");
 
-    function openLightbox(src, alt) {
+    const lightboxLayout =
+      document.getElementById("lightbox-layout");
 
-      lightboxImage.src = src;
+    const lightboxDetails =
+      document.getElementById("lightbox-details");
+
+    const lightboxType =
+      document.getElementById("lightbox-type");
+
+    const lightboxTitle =
+      document.getElementById("lightbox-title");
+
+    const lightboxDate =
+      document.getElementById("lightbox-date");
+
+    const lightboxBio =
+      document.getElementById("lightbox-bio");
+
+    const lightboxLink =
+      document.getElementById("lightbox-link");
+
+
+    function openLightbox(event, alt) {
+
+      // Display the original artwork without the stamp.
+
+      lightboxImage.src = event.image;
       lightboxImage.alt = alt;
 
+
+      // Display additional details for guest artists,
+      // new tattooers, or events containing a biography.
+
+      const showDetails = !event.placeholder && (
+        Boolean(event.bio) ||
+        event.type === "Guest Artist" ||
+        event.type === "New Tattooer"
+      );
+
+      lightboxDetails.hidden = !showDetails;
+
+      lightbox.classList.toggle("has-details", showDetails);
+
+      lightbox.setAttribute(
+        "aria-label",
+        event.title + (showDetails ? " event details" : " event flyer")
+      );
+
+      if (showDetails) {
+
+        lightboxType.textContent = event.type || "";
+
+        lightboxTitle.textContent = event.title;
+
+        lightboxDate.textContent =
+          event.displayDate || event.date || "";
+
+        lightboxBio.textContent =
+          event.bio || event.description || "";
+
+        lightboxBio.hidden = !lightboxBio.textContent;
+
+
+        // Instagram or website button.
+
+        const url = event.instagram || event.link;
+
+        lightboxLink.hidden = !url;
+
+        if (url) {
+
+          lightboxLink.href = url;
+
+          lightboxLink.textContent =
+            event.detailLinkText ||
+            event.linkText ||
+            (event.instagram ? "View on Instagram" : "Learn more");
+
+        } else {
+
+          lightboxLink.removeAttribute("href");
+          lightboxLink.textContent = "";
+
+        }
+
+      } else {
+
+        lightboxLink.hidden = true;
+        lightboxLink.removeAttribute("href");
+        lightboxLink.textContent = "";
+
+      }
+
       lightbox.showModal();
+
+      lightbox.scrollTop = 0;
 
       document.body.classList.add("lightbox-open");
 
     }
+
 
     function closeLightbox() {
 
@@ -1242,11 +1480,16 @@
 
     }
 
+
     closeButton.addEventListener("click", closeLightbox);
+
 
     lightbox.addEventListener("click", event => {
 
-      if (event.target === lightbox) {
+      if (
+        event.target === lightbox ||
+        event.target === lightboxLayout
+      ) {
 
         closeLightbox();
 
@@ -1254,11 +1497,20 @@
 
     });
 
+
     lightbox.addEventListener("close", () => {
 
       document.body.classList.remove("lightbox-open");
 
       lightboxImage.removeAttribute("src");
+
+      lightbox.classList.remove("has-details");
+
+      lightboxDetails.hidden = true;
+
+      lightboxLink.hidden = true;
+      lightboxLink.removeAttribute("href");
+      lightboxLink.textContent = "";
 
     });
 
