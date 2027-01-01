@@ -270,7 +270,6 @@
       color: var(--gold);
     }
 
-
     /* Consistent poster dimensions */
 
     .event-card .poster-button {
@@ -317,7 +316,37 @@
     }
 
 
-    /* Centered event information */
+    /* ========================================
+       BOOKED STAMP
+       Only appears on upcoming event cards.
+       Does not appear in enlarged images.
+    ======================================== */
+
+    .poster-booked {
+      position: absolute;
+      z-index: 2;
+      top: 59%;
+      left: 50%;
+      width: min(76%, 260px);
+      padding: 8px 12px;
+      transform: translate(-50%, -50%) rotate(-14deg);
+      border: 3px solid #ff5148;
+      border-radius: 4px;
+      background: rgba(20, 5, 5, .88);
+      color: #ff5148;
+      font-family: Arial, sans-serif;
+      font-size: clamp(19px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: .12em;
+      line-height: 1.2;
+      text-align: center;
+      pointer-events: none;
+    }
+
+
+    /* ========================================
+       EVENT INFORMATION
+    ======================================== */
 
     .event-copy {
       flex: 1;
@@ -346,6 +375,10 @@
     .event-type {
       font-size: 13px;
       color: var(--muted-gold);
+    }
+
+    .event-copy .outline-button {
+      margin-top: 16px;
     }
 
 
@@ -516,71 +549,75 @@
       }
 
     }
-/* ========================================
-   SECTION HEADING STYLING
-======================================== */
 
-.events-section .section-kicker,
-.events-section .section-heading,
-.events-section .section-description {
-  text-align: center;
-}
 
-.events-section .section-heading {
-  position: relative;
-  text-shadow:
-    0 0 15px rgba(230, 45, 35, 0.25),
-    0 0 40px rgba(230, 45, 35, 0.12);
-}
+    /* ========================================
+       SECTION HEADING STYLING
+    ======================================== */
 
-/* Decorative gold divider */
+    .events-section .section-kicker,
+    .events-section .section-heading,
+    .events-section .section-description {
+      text-align: center;
+    }
 
-.events-section .section-heading::after {
-  content: "";
-  display: block;
-  width: 240px;
-  max-width: 70%;
-  height: 1px;
-  margin: 24px auto;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #d4af37,
-    transparent
-  );
-}
+    .events-section .section-heading {
+      position: relative;
+      text-shadow:
+        0 0 15px rgba(230, 45, 35, 0.25),
+        0 0 40px rgba(230, 45, 35, 0.12);
+    }
 
-/* Center diamond */
+    /* Decorative gold divider */
 
-.events-section .section-heading::before {
-  content: "✦";
-  position: absolute;
-  bottom: -9px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #e6c340;
-  font-size: 18px;
-  background: #000;
-  padding: 0 10px;
-  text-shadow: 0 0 10px rgba(230, 195, 64, 0.4);
-}
+    .events-section .section-heading::after {
+      content: "";
+      display: block;
+      width: 240px;
+      max-width: 70%;
+      height: 1px;
+      margin: 24px auto;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #d4af37,
+        transparent
+      );
+    }
 
-.events-section .section-description {
-  max-width: 750px;
-  margin-left: auto;
-  margin-right: auto;
-}
+    /* Center diamond */
 
-/* Subtle background glow */
+    .events-section .section-heading::before {
+      content: "✦";
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #e6c340;
+      font-size: 18px;
+      background: #000;
+      padding: 0 10px;
+      text-shadow: 0 0 10px rgba(230, 195, 64, 0.4);
+    }
 
-.events-section {
-  background-image: radial-gradient(
-    ellipse 500px 200px at 50% 100px,
-    rgba(180, 25, 15, 0.07),
-    transparent
-  );
-}
+    .events-section .section-description {
+      max-width: 750px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Subtle background glow */
+
+    .events-section {
+      background-image: radial-gradient(
+        ellipse 500px 200px at 50% 100px,
+        rgba(180, 25, 15, 0.07),
+        transparent
+      );
+    }
+
   </style>
+
 </head>
 
 <body>
@@ -598,12 +635,14 @@
     </a>
 
     <nav class="page-nav" aria-label="Main navigation">
+
       <a href="index.html">Home</a>
       <a href="index.html#about">About</a>
       <a href="index.html#tattooers">Tattooers</a>
       <a href="events.html" aria-current="page">Events</a>
       <a href="shop.html">Shop</a>
       <a href="index.html#location">Location</a>
+
     </nav>
 
   </header>
@@ -727,9 +766,16 @@
        EVENT LIST
 
        TO ADD A NEW EVENT:
+
        1. Copy the upcoming event template.
        2. Fill in the event details.
        3. Change enabled: false to true.
+
+       TO MARK AN ARTIST FULLY BOOKED:
+
+       Add booked: true to the event.
+
+       To remove the stamp, use booked: false.
 
        Events automatically move into the
        archive after their end date.
@@ -741,8 +787,6 @@
 
       // =====================================
       // DEFAULT DISPLAY - DO NOT DELETE
-      // Appears when no upcoming events or
-      // announcements are active.
       // =====================================
 
       {
@@ -794,6 +838,25 @@
         description: "Announcement details go here.",
         link: "https://www.instagram.com/doubledragontattooomaha/",
         linkText: "Learn More"
+      },
+
+
+      // =====================================
+      // UPCOMING GUEST ARTIST - J. RANNO
+      // =====================================
+
+      {
+        enabled: true,
+        title: "J. Ranno",
+        type: "Guest Artist",
+        date: "2027-01-17",
+        endDate: "2027-01-18",
+        displayDate: "January 17–18, 2027",
+        image: "Images/events/J-Ranno-Guest-Spot.png",
+        description: "Guest tattooer J. Ranno will be visiting Double Dragon Tattoo. His guest spot is fully booked, but you can check out more of his work on Instagram.",
+        instagram: "https://www.instagram.com/j_ranno/",
+        linkText: "View @j_ranno on Instagram",
+        booked: true
       },
 
 
@@ -954,7 +1017,7 @@
        CREATE POSTER BUTTON
     ======================================== */
 
-    function createPoster(event) {
+    function createPoster(event, showBooked = false) {
 
       const button = document.createElement("button");
 
@@ -963,7 +1026,7 @@
 
       button.setAttribute(
         "aria-label",
-        `Enlarge ${event.title} flyer`
+        `Enlarge ${event.title} flyer${showBooked && event.booked ? " (fully booked)" : ""}`
       );
 
       const image = document.createElement("img");
@@ -980,8 +1043,29 @@
 
       button.append(image, zoom);
 
+
+      // Add the BOOKED stamp to the announcement card.
+      // The original image remains unchanged.
+
+      if (showBooked && event.booked === true) {
+
+        const stamp = document.createElement("span");
+
+        stamp.className = "poster-booked";
+        stamp.textContent = "BOOKED";
+        stamp.setAttribute("aria-hidden", "true");
+
+        button.appendChild(stamp);
+
+      }
+
+
+      // Clicking the poster opens the clean image.
+
       button.addEventListener("click", () => {
+
         openLightbox(event.image, image.alt);
+
       });
 
       return button;
@@ -1013,7 +1097,7 @@
 
         if (event.image) {
 
-          card.appendChild(createPoster(event));
+          card.appendChild(createPoster(event, true));
 
         } else {
 
@@ -1043,7 +1127,7 @@
 
         link.className = "outline-button";
 
-        link.href = event.link ||
+        link.href = event.link || event.instagram ||
           "https://www.instagram.com/doubledragontattooomaha/";
 
         link.target = "_blank";
@@ -1074,8 +1158,12 @@
 
       card.className = "event-card";
 
+      // Past events use the clean poster without BOOKED.
+
       if (event.image) {
+
         card.appendChild(createPoster(event));
+
       }
 
       const copy = document.createElement("div");
@@ -1097,6 +1185,25 @@
       type.textContent = event.type;
 
       copy.append(date, heading, type);
+
+
+      // Keep guest artists' Instagram links
+      // accessible after the event is archived.
+
+      if (event.instagram) {
+
+        const instagramLink = document.createElement("a");
+
+        instagramLink.className = "outline-button";
+        instagramLink.href = event.instagram;
+        instagramLink.target = "_blank";
+        instagramLink.rel = "noopener noreferrer";
+        instagramLink.textContent =
+          event.linkText || "View on Instagram";
+
+        copy.appendChild(instagramLink);
+
+      }
 
       card.appendChild(copy);
 
@@ -1140,7 +1247,9 @@
     lightbox.addEventListener("click", event => {
 
       if (event.target === lightbox) {
+
         closeLightbox();
+
       }
 
     });
