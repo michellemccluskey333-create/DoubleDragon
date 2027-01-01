@@ -686,3 +686,19 @@ body.lightbox-open {
 .artist-page-nav a[href="shop.html"] {
   display: none;
 }
+/* Improved artist biography readability */
+
+.artist-bio {
+  color: #e8dece;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.artist-bio p {
+  margin: 0 0 1.2em;
+}
+
+.artist-bio p:last-child {
+  margin-bottom: 0;
+}
