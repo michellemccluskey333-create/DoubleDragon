@@ -681,3 +681,8 @@ body.lightbox-open {
   }
 
 }
+/* Temporarily hide shop navigation */
+
+.artist-page-nav a[href="shop.html"] {
+  display: none;
+}
