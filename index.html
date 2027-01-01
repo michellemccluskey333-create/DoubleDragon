@@ -1891,6 +1891,56 @@ body.nav-live .hero-text {
   }
 
 }
+   /* ========================================
+   PROMINENT EVENTS NAVIGATION
+======================================== */
+
+.home-events-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 28px;
+  margin: 0 auto 36px;
+  background: #f2d96b;
+  color: #000;
+  border: 1px solid #f2d96b;
+  font-family: Arial, sans-serif;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background .25s ease,
+              color .25s ease,
+              box-shadow .25s ease;
+}
+
+.home-events-cta:hover {
+  background: #df332b;
+  border-color: #df332b;
+  color: #fff;
+  box-shadow: 0 0 22px var(--red-glow);
+}
+
+.home-events-cta:focus-visible {
+  outline: 2px solid #f2d96b;
+  outline-offset: 5px;
+}
+
+.home-events-cta-bottom {
+  margin: 12px auto 0;
+}
+
+@media (max-width: 760px) {
+
+  .home-events-cta {
+    max-width: 100%;
+    padding: 16px 20px;
+    font-size: .75rem;
+  }
+
+}
 </style>
 </head>
 
@@ -2323,11 +2373,15 @@ body.nav-live .hero-text {
 
   <h2>Events &amp; Guest Tattooers</h2>
 
-  <div class="home-guest-divider" aria-hidden="true">
-    <span></span>
-  </div>
+<div class="home-guest-divider" aria-hidden="true">
+  <span></span>
+</div>
 
-  <div class="home-guest-grid">
+<a href="events.html" class="home-events-cta">
+  View Upcoming &amp; Past Events &rarr;
+</a>
+
+<div class="home-guest-grid">
 
     <!-- Panther flash -->
 
@@ -2394,10 +2448,10 @@ body.nav-live .hero-text {
 
       <!-- Always display the Events page link -->
 
-      <a href="events.html"
-         class="extras-button">
-        View All Events
-      </a>
+<a href="events.html"
+   class="home-events-cta home-events-cta-bottom">
+  View Upcoming &amp; Past Events &rarr;
+</a>
 
     </article>
 
